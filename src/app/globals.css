@@ -56,6 +56,10 @@
   }
 }
 
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);

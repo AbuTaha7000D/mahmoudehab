@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Navbar } from '@/components/Navbar';
+import { SectionProgressRail } from '@/components/SectionProgressRail';
 import { HeroPipeline } from '@/components/HeroPipeline';
 import { AboutSqlQuery } from '@/components/AboutSqlQuery';
 import { StackArchitectureMap } from '@/components/StackArchitectureMap';
@@ -16,6 +17,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] relative selection:bg-[var(--accent-cyan)] selection:text-slate-950">
       <Navbar />
+      <SectionProgressRail />
 
       <HeroPipeline />
       <AboutSqlQuery />
