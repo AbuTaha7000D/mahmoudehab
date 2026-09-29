@@ -1,191 +1,250 @@
-'use client';
-
-import React from 'react';
+import type { ReactNode } from 'react';
 import { profileData } from '@/data/profile';
+import { LinkedinIcon } from '@/components/icons/LinkedinIcon';
 import {
-	Database,
-	Cpu,
-	BarChart3,
-	ArrowRight,
-	MapPin,
-	Mail,
-	GitBranch,
-	Download,
+  Node,
+  Meta,
+  Panel,
+  PanelHeader,
+  FlowConnector,
+} from '@/components/primitives';
+import {
+  Database,
+  Cpu,
+  BarChart3,
+  ArrowRight,
+  Mail,
+  GitBranch,
+  Download,
 } from 'lucide-react';
 
-function LinkedinIcon({ className }: { className?: string }) {
-	return (
-		<svg className={className || 'w-4 h-4'} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-			<path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.5a1.62 1.62 0 0 0-1.63 1.62c0 .9.73 1.63 1.63 1.63.9 0 1.63-.73 1.63-1.63 0-.9-.73-1.62-1.63-1.62Z" />
-		</svg>
-	);
+/** Generic data pipeline activities for the log stream (not fabricated stats). */
+const STREAM_ROWS = [
+  'SELECT * FROM projects WHERE shipped = true',
+  'task: data_cleaning ✓',
+  'task: eda_analysis ✓',
+  'pipeline: etl_workflow',
+  'task: schema_validation ✓',
+  'transform: python_pandas',
+  'load: postgresql',
+  'automate: bash_scripts',
+  'analyze: sql_queries',
+  'visualize: matplotlib',
+];
+
+/** Endless vertical stream of pipeline log rows that scrolls on loop. */
+function DataStream() {
+  const items = [...STREAM_ROWS, ...STREAM_ROWS];
+  return (
+    <div className="relative h-full overflow-hidden" aria-hidden="true">
+      <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[color:var(--bg-card)] to-transparent z-10 pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[color:var(--bg-card)] to-transparent z-10 pointer-events-none" />
+      <div className="flex flex-col animate-ticker">
+        {items.map((r, i) => (
+          <div
+            key={i}
+            className="mono text-[11px] leading-7 text-faint whitespace-nowrap px-3"
+          >
+            <span className="text-accent/50 mr-2">
+              {String(i % 10).padStart(2, '0')}
+            </span>
+            {r}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
 
+/** A single step in the specialization pipeline diagram. */
+function PipelineStep({
+  icon,
+  label,
+  detail,
+  status,
+}: {
+  icon?: ReactNode;
+  label: string;
+  detail: string;
+  status: 'ok' | 'active' | 'pending';
+}) {
+  const dot =
+    status === 'ok'
+      ? 'bg-[var(--accent-emerald)]'
+      : status === 'active'
+        ? 'bg-accent animate-pulse-node'
+        : 'bg-[color:var(--border)]';
+  const text = status === 'pending' ? 'text-faint' : 'text-primary';
+  return (
+    <div className="flex items-center gap-3 py-1.5">
+      <span className={`h-2 w-2 rounded-full ${dot}`} />
+      <span
+        className={`mono text-[12px] uppercase tracking-[0.12em] ${text} flex items-center gap-1.5`}
+      >
+        {icon}
+        {label}
+      </span>
+      <span className="mono text-[11px] text-faint ml-auto truncate">
+        {detail}
+      </span>
+    </div>
+  );
+}
 
 export function HeroPipeline() {
-	return (
-		<section id="system" className="relative pt-12 pb-16 md:pt-20 md:pb-24 overflow-hidden border-b border-[var(--border-color)]">
-			{/* Grid Pattern Overlay */}
-			<div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
+  return (
+    <section
+      id="system"
+      className="relative pt-28 pb-20 sm:pt-32 sm:pb-28 overflow-hidden border-b border-line bg-surface"
+    >
+      {/* grid + glow background */}
+      <div className="absolute inset-0 data-grid opacity-70" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 h-72 w-[40rem] rounded-full bg-accent/10 blur-[120px] pointer-events-none" />
 
-			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* top status bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
+          <div className="flex items-center gap-3">
+            <Node label="pipeline.online" active />
+            <Meta k="region" v={profileData.location} />
+          </div>
+          <div className="flex items-center gap-3">
+            <Meta k="role" v={profileData.role} />
+            <span className="flex items-center gap-1.5 text-[var(--accent-emerald)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-emerald)] animate-pulse" />
+              OPEN TO WORK
+            </span>
+          </div>
+        </div>
 
-				{/* Terminal Header Metadata Tag */}
-				<div className="flex items-center justify-between mb-8 max-w-3xl">
-					<div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[var(--bg-card)] border border-[var(--border-color)] text-xs font-mono-code text-[var(--accent-cyan)]">
-						<Database className="w-3.5 h-3.5" />
-						<span>DATA ANALYSIS & ENGINEERING // PORTFOLIO</span>
-					</div>
-					<div className="hidden sm:flex items-center gap-4 text-xs font-mono-code text-[var(--text-muted)]">
-						<span className="flex items-center gap-1.5">
-							<MapPin className="w-3.5 h-3.5 text-[var(--accent-cyan)]" />
-							{profileData.location}
-						</span>
-						<span className="flex items-center gap-1.5 text-[var(--accent-emerald)]">
-							<span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-emerald)] animate-pulse" />
-							OPEN TO WORK
-						</span>
-					</div>
-				</div>
+        <div className="grid lg:grid-cols-[1.1fr_1fr] gap-8 items-stretch">
+          {/* LEFT — identity */}
+          <div className="flex flex-col justify-center">
+            <div className="flex items-center gap-2 mono text-[11px] uppercase tracking-[0.18em] text-faint mb-5">
+              <GitBranch className="h-3.5 w-3.5 text-accent" />
+              main · last_run: 2026-09-27
+            </div>
 
-				{/* Pipeline / Focus Flow Graphic Header */}
-				<div className="w-full max-w-4xl bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg p-4 sm:p-6 mb-12 shadow-sm">
-					<div className="flex items-center justify-between border-b border-[var(--border-color)] pb-3 mb-6 font-mono-code text-xs text-[var(--text-muted)]">
-						<span>CORE_SPECIALIZATION // WORKFLOW_FOCUS</span>
-						<span className="text-[var(--accent-emerald)] flex items-center gap-1">
-							<span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-emerald)] animate-ping" />
-							ACTIVE
-						</span>
-					</div>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-primary leading-[1.05]">
+              {profileData.name}
+            </h1>
+            <p className="mt-3 text-xl sm:text-2xl text-muted font-light">
+              {profileData.role}
+            </p>
+            <p className="mt-5 max-w-xl text-muted leading-relaxed">
+              Data Analyst & Data Engineer focused on Python, SQL, data
+              processing workflows, ETL pipelines, and automation.
+            </p>
+            <p className="mt-3 max-w-xl text-sm text-faint leading-relaxed">
+              I work with structured datasets to perform data cleaning,
+              exploratory analysis, and data transformation, while engineering
+              reliable ingestion workflows and automating tasks. My background
+              in Computer & Control Engineering provides strong technical
+              fundamentals in software systems and Linux.
+            </p>
 
-					<div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 relative">
-						{/* Card 1: Data Analysis */}
-						<div className="flex flex-col items-center text-center p-4 rounded bg-[var(--bg-primary)] border border-[var(--border-color)] hover:border-[var(--border-accent)] transition-all group">
-							<div className="w-10 h-10 rounded-full bg-[var(--accent-cyan)]/10 border border-[var(--accent-cyan)]/30 flex items-center justify-center text-[var(--accent-cyan)] mb-2 group-hover:scale-110 transition-transform">
-								<BarChart3 className="w-5 h-5" />
-							</div>
-							<span className="font-mono-code text-xs text-[var(--accent-cyan)] font-bold">DATA ANALYSIS</span>
-							<span className="font-mono-code text-[11px] text-[var(--text-muted)] mt-1">
-								Cleaning, EDA & Insights
-							</span>
-						</div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-accent text-white text-sm font-medium hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent"
+              >
+                View work <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="/mahmoudehab/cv/Mahmoud_Ehab_CV_2026.pdf"
+                download
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-line text-primary text-sm font-medium hover:border-accent/50 hover:text-accent transition-colors focus:outline-none focus:ring-2 focus:ring-accent"
+              >
+                <Download className="h-4 w-4" />
+                Download CV
+              </a>
+            </div>
 
-						{/* Connecting Connector Line 1 */}
-						<div className="absolute top-1/2 left-[30%] w-[8%] h-[2px] bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-violet)] -translate-y-1/2 hidden sm:block">
-							<div className="w-2 h-2 rounded-full bg-[var(--accent-cyan)] animate-ping absolute -top-[3px] left-[50%]" />
-						</div>
+            {/* Social links */}
+            <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-muted">
+              <a
+                href={profileData.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 hover:text-accent transition-colors"
+              >
+                <GitBranch className="h-4 w-4" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={profileData.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 hover:text-accent transition-colors"
+              >
+                <LinkedinIcon className="h-4 w-4" />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href={profileData.kaggle}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 hover:text-accent transition-colors"
+              >
+                <BarChart3 className="h-4 w-4" />
+                <span>Kaggle</span>
+              </a>
+              <a
+                href={`mailto:${profileData.email}`}
+                className="flex items-center gap-1.5 hover:text-accent transition-colors"
+              >
+                <Mail className="h-4 w-4" />
+                <span>Email</span>
+              </a>
+            </div>
+          </div>
 
-						{/* Card 2: Data Engineering */}
-						<div className="flex flex-col items-center text-center p-4 rounded bg-[var(--bg-primary)] border border-[var(--border-color)] hover:border-[var(--border-accent)] transition-all group">
-							<div className="w-10 h-10 rounded-full bg-[var(--accent-violet)]/10 border border-[var(--accent-violet)]/30 flex items-center justify-center text-[var(--accent-violet)] mb-2 group-hover:scale-110 transition-transform">
-								<Database className="w-5 h-5" />
-							</div>
-							<span className="font-mono-code text-xs text-[var(--accent-violet)] font-bold">DATA ENGINEERING</span>
-							<span className="font-mono-code text-[11px] text-[var(--text-muted)] mt-1">
-								Pipelines, ETL & Schemas
-							</span>
-						</div>
+          {/* RIGHT — pipeline visualization panel */}
+          <div className="flex flex-col gap-4">
+            {/* specialization preview panel */}
+            <Panel className="p-4 hover-lift">
+              <PanelHeader
+                title="specialization_preview"
+                meta="core_focus"
+                right={<Meta k="status" v="active" />}
+              />
+              <div className="flex flex-col gap-0 pt-2">
+                <PipelineStep
+                  icon={<BarChart3 className="h-3.5 w-3.5" />}
+                  label="data_analysis"
+                  detail="Cleaning, EDA & Insights"
+                  status="ok"
+                />
+                <FlowConnector />
+                <PipelineStep
+                  icon={<Database className="h-3.5 w-3.5" />}
+                  label="data_engineering"
+                  detail="Pipelines, ETL & Schemas"
+                  status="ok"
+                />
+                <FlowConnector />
+                <PipelineStep
+                  icon={<Cpu className="h-3.5 w-3.5" />}
+                  label="python_sql"
+                  detail="Transformation & Automation"
+                  status="active"
+                />
+              </div>
+            </Panel>
 
-						{/* Connecting Connector Line 2 */}
-						<div className="absolute top-1/2 left-[64%] w-[8%] h-[2px] bg-gradient-to-r from-[var(--accent-violet)] to-[var(--accent-emerald)] -translate-y-1/2 hidden sm:block">
-							<div className="w-2 h-2 rounded-full bg-[var(--accent-emerald)] animate-ping absolute -top-[3px] left-[50%]" />
-						</div>
-
-						{/* Card 3: Python & SQL */}
-						<div className="flex flex-col items-center text-center p-4 rounded bg-[var(--bg-primary)] border border-[var(--border-color)] hover:border-[var(--border-accent)] transition-all group">
-							<div className="w-10 h-10 rounded-full bg-[var(--accent-emerald)]/10 border border-[var(--accent-emerald)]/30 flex items-center justify-center text-[var(--accent-emerald)] mb-2 group-hover:scale-110 transition-transform">
-								<Cpu className="w-5 h-5" />
-							</div>
-							<span className="font-mono-code text-xs text-[var(--accent-emerald)] font-bold">PYTHON & SQL</span>
-							<span className="font-mono-code text-[11px] text-[var(--text-muted)] mt-1">
-								Transformation & Automation
-							</span>
-						</div>
-					</div>
-				</div>
-
-				{/* Hero Main Content */}
-				<div className="max-w-3xl space-y-6">
-					<div className="inline-block">
-						<span className="font-mono-code text-xs px-2.5 py-1 rounded bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--accent-cyan)] font-semibold tracking-wider">
-							{profileData.role}
-						</span>
-					</div>
-
-					<h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--text-primary)]">
-						Mahmoud Ehab
-					</h1>
-
-					<p className="text-lg sm:text-xl text-[var(--text-primary)] font-medium leading-relaxed">
-						Data Analyst & Data Engineer focused on Python, SQL, data processing workflows, ETL pipelines, and automation.
-					</p>
-
-					<p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-						I work with structured datasets to perform data cleaning, exploratory analysis, and data transformation, while engineering reliable ingestion workflows and automating tasks. My background in Computer & Control Engineering provides strong technical fundamentals in software systems and Linux.
-					</p>
-
-					{/* CTAs */}
-					<div className="pt-2 flex flex-wrap items-center gap-4">
-						<a
-							href="#projects"
-							className="px-5 py-3 rounded bg-[var(--accent-cyan)] text-white dark:text-slate-950 font-mono-code text-xs font-bold flex items-center gap-2 hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--accent-cyan)]"
-						>
-							<span>VIEW PROJECTS</span>
-							<ArrowRight className="w-4 h-4" />
-						</a>
-
-						<a
-							href="/mahmoudehab/cv/Mahmoud_Ehab_CV_2026.pdf"
-							download
-							className="px-5 py-3 rounded bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-primary)] hover:border-[var(--border-accent)] font-mono-code text-xs font-semibold flex items-center gap-2 transition-all focus:outline-none focus:ring-2 focus:ring-[var(--accent-cyan)]"
-						>
-							<Download className="w-3.5 h-3.5 text-[var(--accent-emerald)]" />
-							<span>DOWNLOAD CV</span>
-						</a>
-					</div>
-
-					{/* Social and Profile Links */}
-					<div className="pt-2 flex flex-wrap items-center gap-4 font-mono-code text-xs text-[var(--text-muted)]">
-						<a
-							href={profileData.github}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="flex items-center gap-1.5 hover:text-[var(--accent-cyan)] transition-colors"
-						>
-							<GitBranch className="w-4 h-4 text-[var(--accent-violet)]" />
-							<span>GitHub</span>
-						</a>
-						<a
-							href={profileData.linkedin}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="flex items-center gap-1.5 hover:text-[var(--accent-cyan)] transition-colors"
-						>
-							<LinkedinIcon className="w-4 h-4 text-blue-500" />
-							<span>LinkedIn</span>
-						</a>
-
-						<a
-							href={profileData.kaggle}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="flex items-center gap-1.5 hover:text-[var(--accent-cyan)] transition-colors"
-						>
-							<BarChart3 className="w-4 h-4 text-[var(--accent-cyan)]" />
-							<span>Kaggle</span>
-						</a>
-						<a
-							href={`mailto:${profileData.email}`}
-							className="flex items-center gap-1.5 hover:text-[var(--accent-cyan)] transition-colors"
-						>
-							<Mail className="w-4 h-4 text-[var(--accent-emerald)]" />
-							<span>Email</span>
-						</a>
-					</div>
-				</div>
-
-			</div>
-		</section>
-	);
+            {/* log stream panel */}
+            <Panel className="p-3 overflow-hidden h-40">
+              <div className="flex items-center justify-between mb-2">
+                <span className="mono text-[10px] uppercase tracking-[0.16em] text-faint">
+                  log_stream
+                </span>
+                <span className="mono text-[10px] text-accent">live</span>
+              </div>
+              <DataStream />
+            </Panel>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
-

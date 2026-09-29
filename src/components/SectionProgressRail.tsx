@@ -69,7 +69,7 @@ export function SectionProgressRail() {
       <div className="relative flex flex-col items-center">
         <span
           aria-hidden="true"
-          className="absolute left-1/2 top-3 bottom-3 w-px -translate-x-1/2 bg-[var(--border-color)]"
+          className="absolute left-1/2 top-3 bottom-3 w-px -translate-x-1/2 border-line"
         />
         <ul className="relative flex flex-col items-center gap-1">
           {sectionRailData.map((item) => {
@@ -95,7 +95,7 @@ export function SectionProgressRail() {
                   />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute right-full top-1/2 mr-2 -translate-y-1/2 whitespace-nowrap rounded border border-[var(--border-color)] bg-[var(--bg-card)] px-2 py-1 font-mono-code text-[10px] tracking-wider text-[var(--text-secondary)] opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    className="pointer-events-none absolute right-full top-1/2 mr-2 -translate-y-1/2 whitespace-nowrap rounded border border-line bg-card px-2 py-1 font-mono-code text-[10px] tracking-wider text-muted opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
                   >
                     {item.label}
                   </span>

@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { Navbar } from '@/components/Navbar';
 import { SectionProgressRail } from '@/components/SectionProgressRail';
@@ -15,7 +13,10 @@ import { Footer } from '@/components/Footer';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] relative selection:bg-[var(--accent-cyan)] selection:text-slate-950">
+    <main
+      id="main-content"
+      className="min-h-screen bg-surface text-primary relative selection:bg-accent selection:text-white"
+    >
       <Navbar />
       <SectionProgressRail />
 

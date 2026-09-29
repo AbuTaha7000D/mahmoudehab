@@ -4,79 +4,156 @@ import React, { useState } from 'react';
 import { projectsData } from '@/data/projects';
 import { Project } from '@/types';
 import { ProjectDetailModal } from './ProjectDetailModal';
-import { FolderGit2, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { SectionHeader } from '@/components/SectionHeader';
+import { Panel, PanelHeader } from '@/components/primitives';
+import {
+  ArrowUpRight,
+  ExternalLink,
+  Database,
+  Cog,
+  ArrowDownToLine,
+  LineChart,
+} from 'lucide-react';
+
+/** A single row in the INPUT → PROCESS → OUTPUT → RESULT flow diagram. */
+function FlowRow({
+  icon,
+  tag,
+  text,
+  highlight = false,
+}: {
+  icon: React.ReactNode;
+  tag: string;
+  text: string;
+  highlight?: boolean;
+}) {
+  return (
+    <div className="flex items-start gap-2">
+      <span className={highlight ? 'text-accent' : 'text-faint'}>{icon}</span>
+      <div>
+        <span className="mono text-[10px] uppercase tracking-[0.16em] text-faint">
+          {tag}
+        </span>
+        <p
+          className={
+            'text-[13px] leading-relaxed ' +
+            (highlight ? 'text-primary font-medium' : 'text-muted')
+          }
+        >
+          {text}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** Animated vertical connector between flow rows. */
+function FlowConnector() {
+  return (
+    <div className="ml-[5px] h-3 w-px relative">
+      <svg
+        className="absolute inset-0"
+        width="1"
+        height="100%"
+        preserveAspectRatio="none"
+      >
+        <line
+          x1="0.5"
+          y1="0"
+          x2="0.5"
+          y2="100%"
+          className="flow-line"
+          strokeWidth="1"
+        />
+      </svg>
+    </div>
+  );
+}
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   return (
-    <section id="projects" className="py-16 md:py-24 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="projects"
+      className="relative py-16 md:py-24 border-b border-line bg-soft"
+    >
+      <div className="absolute inset-0 data-grid opacity-50" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          index="04 / 08"
+          stage="OUTPUT"
+          schema="SELECT * FROM projects WHERE shipped = true"
+          title="Technical Projects & Tools"
+          description="Concrete projects demonstrating database modeling, Python CLI utilities, media stream processing, automation, and software engineering."
+        />
 
-        {/* Section Header */}
-        <div className="mb-12">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[var(--bg-card)] border border-[var(--border-color)] text-xs font-mono-code text-[var(--accent-cyan)] mb-3">
-            <FolderGit2 className="w-3.5 h-3.5" />
-            <span>PROJECTS & IMPLEMENTATIONS</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
-            Technical Projects & Tools
-          </h2>
-          <p className="text-sm text-[var(--text-secondary)] mt-1 max-w-2xl">
-            Concrete projects demonstrating database modeling, Python CLI utilities, media stream processing, automation, and software engineering.
-          </p>
-        </div>
-
-        {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
           {projectsData.map((project) => (
-            <div
+            <Panel
               key={project.id}
-              className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl p-6 shadow-sm hover:border-[var(--border-accent)] hover:shadow-md transition-all flex flex-col justify-between group"
+              className="overflow-hidden hover-lift flex flex-col"
             >
-              <div>
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[var(--border-color)] font-mono-code text-[11px]">
-                  <span className="text-[var(--accent-cyan)] font-bold uppercase">
-                    {project.subtitle}
+              <PanelHeader
+                title={project.title}
+                meta={project.subtitle}
+                right={
+                  <span className="mono text-[10px] text-faint">
+                    {project.id}
                   </span>
+                }
+              />
+              <div className="p-5 flex flex-col gap-4 flex-1">
+                <p className="text-muted text-[14px] leading-relaxed">
+                  {project.description}
+                </p>
+
+                {/* INPUT → PROCESS → OUTPUT → RESULT flow */}
+                <div className="rounded-lg border border-soft bg-soft/60 p-4 space-y-3">
+                  <FlowRow
+                    icon={<Database className="h-3.5 w-3.5" />}
+                    tag="input"
+                    text={project.problem}
+                  />
+                  <FlowConnector />
+                  <FlowRow
+                    icon={<Cog className="h-3.5 w-3.5" />}
+                    tag="process"
+                    text={project.whatIBuilt}
+                  />
+                  <FlowConnector />
+                  <FlowRow
+                    icon={<ArrowDownToLine className="h-3.5 w-3.5" />}
+                    tag="output"
+                    text={project.technologies.join(', ')}
+                  />
+                  <FlowConnector />
+                  <FlowRow
+                    icon={<LineChart className="h-3.5 w-3.5" />}
+                    tag="result"
+                    text={project.highlights.slice(0, 2).join(' • ')}
+                    highlight
+                  />
                 </div>
 
-                <h3 className="text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors mb-3 flex items-center justify-between">
-                  <span>{project.title}</span>
-                </h3>
-
-                <div className="space-y-3 mb-5 text-xs text-[var(--text-secondary)] leading-relaxed">
-                  <div>
-                    <span className="font-mono-code font-bold text-[var(--text-primary)] uppercase text-[10px] tracking-wider block mb-0.5">
-                      PROBLEM:
-                    </span>
-                    <p>{project.problem}</p>
-                  </div>
-                  <div>
-                    <span className="font-mono-code font-bold text-[var(--accent-cyan)] uppercase text-[10px] tracking-wider block mb-0.5">
-                      WHAT I BUILT:
-                    </span>
-                    <p>{project.whatIBuilt}</p>
-                  </div>
-                </div>
-
-                {/* Relevant concepts & technologies tags */}
-                <div className="flex flex-wrap gap-1.5 mb-6">
-                  {project.technologies.map((tech) => (
+                {/* stack tags */}
+                <div className="flex flex-wrap gap-1.5 mt-auto">
+                  {project.stacks.map((s) => (
                     <span
-                      key={tech}
-                      className="px-2 py-0.5 rounded bg-[var(--bg-primary)] border border-[var(--border-color)] font-mono-code text-[10px] font-semibold text-[var(--text-primary)]"
+                      key={s}
+                      className="mono text-[10px] uppercase tracking-[0.12em] px-2 py-1 rounded border border-line text-muted"
                     >
-                      {tech}
+                      {s}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[var(--border-color)]/60">
+              {/* Card footer with actions */}
+              <div className="flex flex-wrap items-center gap-3 px-5 py-4 border-t border-soft">
                 <button
                   onClick={() => setSelectedProject(project)}
-                  className="px-4 py-2 rounded bg-[var(--bg-primary)] border border-[var(--border-color)] hover:border-[var(--border-accent)] hover:bg-[var(--accent-cyan)]/10 text-[var(--text-primary)] hover:text-[var(--accent-cyan)] font-mono-code text-xs font-semibold transition-all flex items-center gap-1.5"
+                  className="px-4 py-2 rounded bg-soft border border-line hover:border-accent/50 hover:text-accent text-primary font-mono-code text-xs font-semibold transition-all flex items-center gap-1.5"
                 >
                   <span>BREAKDOWN & DETAILS</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -86,14 +163,14 @@ export function ProjectsSection() {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 rounded bg-[var(--accent-cyan)] text-white dark:text-slate-950 font-mono-code text-xs font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5"
+                    className="px-4 py-2 rounded bg-accent text-white font-mono-code text-xs font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5"
                   >
                     <span>GITHUB</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
               </div>
-            </div>
+            </Panel>
           ))}
         </div>
 
@@ -105,4 +182,3 @@ export function ProjectsSection() {
     </section>
   );
 }
-

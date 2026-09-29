@@ -1,120 +1,114 @@
-'use client';
-
-import React from 'react';
 import { leadershipData, volunteerData } from '@/data/experience';
-import { Award, CheckCircle2, Calendar, ShieldCheck, Flag } from 'lucide-react';
+import { SectionHeader } from '@/components/SectionHeader';
+import { Panel, PanelHeader } from '@/components/primitives';
+import { CheckCircle2, Calendar, ShieldCheck, Flag } from 'lucide-react';
 
 export function LeadershipSection() {
   const mainAchievement = leadershipData[0];
 
   return (
-    <section id="leadership" className="py-16 md:py-24 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
+    <section
+      id="leadership"
+      className="py-16 md:py-24 border-b border-line bg-surface"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          index="06 / 08"
+          stage="LEADERSHIP"
+          schema="SELECT * FROM leadership"
+          title="Leadership & Community Achievements"
+          description="Demonstrated initiative in student community building, operational governance, and technical event operations."
+        />
 
-        {/* Section Header */}
-        <div className="mb-12">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[var(--bg-card)] border border-[var(--border-color)] text-xs font-mono-code text-[var(--accent-cyan)] mb-3">
-            <Award className="w-3.5 h-3.5" />
-            <span>LEADERSHIP & HIGHLIGHTS</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
-            Leadership & Community Achievements
-          </h2>
-          <p className="text-sm text-[var(--text-secondary)] mt-1 max-w-2xl">
-            Demonstrated initiative in student community building, operational governance, and technical event operations.
-          </p>
-        </div>
-
-        {/* Prominent Featured Card: IEEE PSU Student Branch Relaunch */}
+        {/* Featured Card: IEEE PSU Student Branch Relaunch */}
         {mainAchievement && (
-          <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl p-6 sm:p-8 shadow-sm hover:border-[var(--border-accent)] transition-all mb-8">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b border-[var(--border-color)]">
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded bg-[var(--accent-cyan)]/10 text-[var(--accent-cyan)] border border-[var(--accent-cyan)]/20 font-mono-code text-xs font-bold">
-                    FOUNDING RELAUNCH TEAM (2023)
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-mono-code text-xs font-bold">
-                    BOARD SECRETARY
-                  </span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] pt-1">
-                  {mainAchievement.title}
-                </h3>
-                <p className="text-sm font-semibold text-[var(--accent-cyan)]">
-                  {mainAchievement.role} — {mainAchievement.organization}
+          <Panel className="overflow-hidden hover-lift mb-8">
+            <PanelHeader
+              title={mainAchievement.title}
+              meta={mainAchievement.role}
+              right={
+                <span className="flex items-center gap-1.5 text-xs font-mono-code text-faint">
+                  <Calendar className="w-3.5 w-3.5 text-accent" />
+                  {mainAchievement.year}
+                </span>
+              }
+            />
+            <div className="p-6 sm:p-8">
+              {/* Badges */}
+              <div className="flex flex-wrap items-center gap-2 mb-4">
+                <span className="px-2.5 py-0.5 rounded bg-[var(--accent-cyan)]/10 text-[var(--accent-cyan)] border border-[var(--accent-cyan)]/20 font-mono-code text-xs font-bold">
+                  FOUNDING RELAUNCH TEAM (2023)
+                </span>
+                <span className="px-2.5 py-0.5 rounded bg-[var(--accent-emerald)]/10 text-[var(--accent-emerald)] border border-[var(--accent-emerald)]/20 font-mono-code text-xs font-bold">
+                  BOARD SECRETARY
+                </span>
+              </div>
+
+              {/* Organization */}
+              <p className="text-sm font-semibold text-accent mb-4">
+                {mainAchievement.organization}
+              </p>
+
+              {/* Quote */}
+              <div className="p-4 rounded-lg bg-soft border border-soft mb-6">
+                <p className="text-sm text-primary leading-relaxed italic font-mono-code">
+                  &ldquo;{mainAchievement.description}&rdquo;
                 </p>
               </div>
 
-              <div className="flex items-center gap-1.5 text-xs font-mono-code text-[var(--text-muted)] bg-[var(--bg-primary)] px-3 py-1.5 rounded border border-[var(--border-color)] self-start lg:self-auto">
-                <Calendar className="w-3.5 h-3.5 text-[var(--accent-cyan)]" />
-                <span>{mainAchievement.year}</span>
+              {/* Key Pillars */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {mainAchievement.highlights.map((item, idx) => {
+                  const [label, ...rest] = item.split(': ');
+                  const text = rest.join(': ');
+                  return (
+                    <div
+                      key={idx}
+                      className="p-4 rounded-lg bg-soft/50 border border-soft flex items-start gap-3"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                      <div className="text-xs leading-relaxed">
+                        <span className="font-bold text-primary font-mono-code block mb-0.5">
+                          {label}
+                        </span>
+                        <span className="text-muted">{text}</span>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
-
-            {/* Core Achievement Narrative */}
-            <div className="p-4 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-color)] mb-6">
-              <p className="text-sm text-[var(--text-primary)] leading-relaxed italic font-mono-code">
-                &ldquo;{mainAchievement.description}&rdquo;
-              </p>
-            </div>
-
-            {/* Key Pillars */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {mainAchievement.highlights.map((item, idx) => {
-                const [label, ...rest] = item.split(': ');
-                const text = rest.join(': ');
-                return (
-                  <div
-                    key={idx}
-                    className="p-4 rounded-lg bg-[var(--bg-primary)]/50 border border-[var(--border-color)]/70 flex items-start gap-3"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-[var(--accent-emerald)] flex-shrink-0 mt-0.5" />
-                    <div className="text-xs leading-relaxed">
-                      <span className="font-bold text-[var(--text-primary)] font-mono-code block mb-0.5">
-                        {label}
-                      </span>
-                      <span className="text-[var(--text-secondary)]">{text}</span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          </Panel>
         )}
 
-        {/* Additional Technical Event Volunteering */}
+        {/* Volunteer Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {volunteerData.map((role) => (
-            <div
+            <Panel
               key={role.id}
-              className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl p-6 shadow-sm flex flex-col justify-between"
+              className="overflow-hidden hover-lift flex flex-col"
             >
-              <div>
-                <div className="flex items-center justify-between pb-3 mb-3 border-b border-[var(--border-color)] font-mono-code text-xs">
-                  <span className="text-[var(--accent-cyan)] font-bold flex items-center gap-1.5">
-                    <Flag className="w-3.5 h-3.5" />
-                    TECHNICAL EVENT VOLUNTEER
+              <PanelHeader
+                title={role.organization}
+                right={
+                  <span className="flex items-center gap-1.5 text-xs font-mono-code text-faint">
+                    <Flag className="w-3.5 h-3.5 text-accent" />
+                    {role.period}
                   </span>
-                  <span className="text-[var(--text-muted)]">{role.period}</span>
-                </div>
-
-                <h4 className="text-base font-bold text-[var(--text-primary)] mb-1">
-                  {role.organization}
-                </h4>
-                <p className="text-xs text-[var(--text-secondary)] leading-relaxed mt-2">
+                }
+              />
+              <div className="p-6 flex-1">
+                <p className="text-xs text-muted leading-relaxed">
                   {role.summary}
                 </p>
               </div>
-
-              <div className="mt-4 pt-3 border-t border-[var(--border-color)]/60 flex items-center gap-2 text-[11px] font-mono-code text-[var(--text-muted)]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent-emerald)]" />
+              <div className="px-6 py-4 border-t border-soft flex items-center gap-2 text-[11px] font-mono-code text-faint">
+                <ShieldCheck className="w-3.5 h-3.5 text-accent" />
                 <span>On-site technical support & event operations</span>
               </div>
-            </div>
+            </Panel>
           ))}
         </div>
-
       </div>
     </section>
   );

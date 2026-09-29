@@ -16,8 +16,13 @@ const jetbrainsMono = JetBrains_Mono({
 	display: 'swap',
 });
 
+const openGraphImage = `${profileData.portfolio}og.png`;
+
 export const metadata: Metadata = {
 	metadataBase: new URL('https://abutaha7000d.github.io/mahmoudehab/'),
+	alternates: {
+		canonical: profileData.portfolio,
+	},
 	title: {
 		default: `Mahmoud Ehab — Data Analyst & Data Engineer`,
 		template: `%s | Mahmoud Ehab`,
@@ -51,12 +56,21 @@ export const metadata: Metadata = {
 		title: 'Mahmoud Ehab — Data Analyst & Data Engineer',
 		description:
 			'Portfolio of Mahmoud Ehab — Data Analyst & Data Engineer. Specializing in Python, SQL, data processing workflows, ETL pipelines, and automation.',
+		images: [
+			{
+				url: openGraphImage,
+				width: 1200,
+				height: 630,
+				alt: 'Mahmoud Ehab — Data Analyst & Data Engineer portfolio',
+			},
+		],
 	},
 	twitter: {
-		card: 'summary',
+		card: 'summary_large_image',
 		title: 'Mahmoud Ehab — Data Analyst & Data Engineer',
 		description:
 			'Portfolio of Mahmoud Ehab — Data Analyst & Data Engineer. Specializing in Python, SQL, data processing workflows, ETL pipelines, and automation.',
+		images: [openGraphImage],
 	},
 	robots: {
 		index: true,
@@ -78,6 +92,12 @@ export default function RootLayout({
 			<body
 				className={`${inter.variable} ${jetbrainsMono.variable} antialiased min-h-screen`}
 			>
+				<a
+					href="#main-content"
+					className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:rounded focus:border focus:border-[var(--border-accent)] focus:bg-[var(--bg-card)] focus:px-4 focus:py-2 focus:font-mono-code focus:text-xs focus:font-bold focus:text-[var(--text-primary)]"
+				>
+					Skip to main content
+				</a>
 				<ThemeProvider>{children}</ThemeProvider>
 			</body>
 		</html>

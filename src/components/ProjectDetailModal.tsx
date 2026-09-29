@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Project } from '@/types';
 import { X, ExternalLink, CheckCircle2, Code2, AlertCircle, Wrench, Layers } from 'lucide-react';
 
@@ -9,7 +9,72 @@ interface ProjectDetailModalProps {
   onClose: () => void;
 }
 
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'textarea',
+  'input',
+  'select',
+  '[tabindex]:not([tabindex="-1"])',
+].join(',');
+
 export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!project) return;
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+
+    const getFocusable = () => {
+      const panel = panelRef.current;
+      if (!panel) return [];
+      return Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+        (el) =>
+          el.offsetParent !== null ||
+          el === document.activeElement ||
+          el.getClientRects().length > 0
+      );
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const focusable = getFocusable();
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+
+        if (event.shiftKey && (active === first || active === document.body)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && active === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKeyDown);
+    closeButtonRef.current?.focus();
+
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [project]);
+
   if (!project) return null;
 
   return (
@@ -18,11 +83,14 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
       role="dialog"
       aria-modal="true"
       aria-label={project.title}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
-      <div className="relative w-full max-w-2xl bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col">
+      <div ref={panelRef} className="relative w-full max-w-2xl bg-card border border-line rounded-xl shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col">
 
         {/* Modal Header */}
-        <div className="p-6 border-b border-[var(--border-color)] bg-[var(--bg-primary)] flex items-start justify-between">
+        <div className="p-6 border-b border-line bg-surface flex items-start justify-between">
           <div className="space-y-2">
             <div className="flex items-center gap-2 font-mono-code text-xs">
               <span className="px-2.5 py-0.5 rounded bg-[var(--accent-cyan)]/10 text-[var(--accent-cyan)] border border-[var(--accent-cyan)]/20 font-bold">
@@ -34,6 +102,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
           </div>
 
           <button
+            ref={closeButtonRef}
             onClick={onClose}
             className="p-2 rounded bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-accent)] transition-all ml-4"
             aria-label="Close project details"
@@ -122,7 +191,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
         </div>
 
         {/* Modal Footer */}
-        <div className="p-6 border-t border-[var(--border-color)] bg-[var(--bg-primary)] flex items-center justify-end">
+        <div className="p-6 border-t border-line bg-surface flex items-center justify-end">
           {project.github && (
             <a
               href={project.github}

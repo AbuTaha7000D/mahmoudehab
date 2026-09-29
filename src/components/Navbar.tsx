@@ -11,7 +11,7 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-[var(--bg-primary)]/80 border-b border-[var(--border-color)] transition-colors duration-200">
+    <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-surface/80 border-b border-line transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
 
         {/* Brand */}
@@ -27,7 +27,7 @@ export function Navbar() {
               {profileData.firstName}.Ehab
             </span>
             <span className="font-mono-code text-[10px] text-[var(--text-muted)] tracking-wider">
-              DATA ANALYST & DATA ENGINEER
+              {profileData.role}
             </span>
           </div>
         </a>
@@ -63,8 +63,10 @@ export function Navbar() {
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            aria-label="Toggle Mobile Menu"
+            className="lg:hidden p-2 rounded bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cyan)]"
+            aria-label="Toggle mobile menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -73,13 +75,16 @@ export function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-[var(--border-color)] bg-[var(--bg-primary)] px-4 pt-2 pb-4 space-y-1 font-mono-code text-sm">
+        <div
+          id="mobile-menu"
+          className="lg:hidden border-b border-[var(--border-color)] bg-[var(--bg-primary)] px-4 pt-2 pb-4 space-y-1 font-mono-code text-sm"
+        >
           {navigationData.map((item) => (
             <a
               key={item.label}
               href={item.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)]"
+              className="block px-3 py-2 rounded text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-cyan)]"
             >
               {item.label}
             </a>

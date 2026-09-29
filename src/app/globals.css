@@ -1,7 +1,65 @@
 @import "tailwindcss";
 
+/* Tailwind v4 dark mode variant — enables dark: utilities with .dark class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Font families */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Accent color ramp — data-blue (from template) */
+  --color-accent-50: #eff6ff;
+  --color-accent-100: #dbeafe;
+  --color-accent-200: #bfdbfe;
+  --color-accent-300: #93c5fd;
+  --color-accent-400: #60a5fa;
+  --color-accent-500: #3b82f6;
+  --color-accent-600: #2563eb;
+  --color-accent-700: #1d4ed8;
+  --color-accent-800: #1e40af;
+  --color-accent-900: #1e3a8a;
+
+  /* Accent as Tailwind color (enables bg-accent, text-accent, border-accent + opacity modifiers) */
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  /* Custom animations (from template) */
+  --animate-flow-dash: flow-dash 1.2s linear infinite;
+  --animate-flow-dash-rev: flow-dash-rev 1.2s linear infinite;
+  --animate-pulse-node: pulse-node 2.4s ease-in-out infinite;
+  --animate-drift-up: drift-up 0.6s ease-out both;
+  --animate-ticker: ticker 14s linear infinite;
+  --animate-bar-rise: bar-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Keyframes — defined outside @theme so they are always available */
+@keyframes flow-dash {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes flow-dash-rev {
+  to { stroke-dashoffset: 24; }
+}
+@keyframes pulse-node {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.9); }
+}
+@keyframes drift-up {
+  0% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes ticker {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+@keyframes bar-rise {
+  0% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+
 @layer base {
   :root {
+    /* === Existing portfolio variables (preserved) === */
     --bg-primary: #f8fafc;
     --bg-secondary: #ffffff;
     --bg-card: #ffffff;
@@ -10,25 +68,38 @@
     --border-color: #e2e8f0;
     --border-subtle: #cbd5e1;
     --border-accent: #0284c7;
-    
+
     --text-primary: #0f172a;
     --text-secondary: #475569;
     --text-muted: #64748b;
     --text-accent: #0284c7;
-    
+
     --accent-cyan: #0284c7;
     --accent-emerald: #059669;
     --accent-violet: #7c3aed;
     --accent-amber: #d97706;
-    
+
     --grid-color: rgba(15, 23, 42, 0.04);
     --glow-color: rgba(2, 132, 199, 0.12);
     --terminal-header: #1e293b;
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+    /* === Template design tokens (new) === */
+    --bg: #ffffff;
+    --bg-soft: #f6f8fb;
+    --border: #e3e8ef;
+    --border-soft: #eef2f7;
+    --text: #0f172a;
+    --text-faint: #94a3b8;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+    --accent-line: rgba(37, 99, 235, 0.28);
+    --grid: rgba(15, 23, 42, 0.045);
   }
 
   .dark {
+    /* === Existing portfolio variables (preserved) === */
     --bg-primary: #0a0d0f;
     --bg-secondary: #11161a;
     --bg-card: #141a1f;
@@ -37,22 +108,52 @@
     --border-color: #1e293b;
     --border-subtle: #334155;
     --border-accent: #0ea5e9;
-    
+
     --text-primary: #f1f5f9;
     --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --text-muted: #7a8ca3;
     --text-accent: #38bdf8;
-    
+
     --accent-cyan: #38bdf8;
     --accent-emerald: #10b981;
     --accent-violet: #a78bfa;
     --accent-amber: #f59e0b;
-    
+
     --grid-color: rgba(56, 189, 248, 0.04);
     --glow-color: rgba(56, 189, 248, 0.15);
     --terminal-header: #0f172a;
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+
+    /* === Template design tokens (new) === */
+    --bg: #05070d;
+    --bg-soft: #0a0e17;
+    --border: #1b2433;
+    --border-soft: #141b27;
+    --text: #e8edf4;
+    --text-faint: #5b6678;
+    --accent: #3b82f6;
+    --accent-soft: rgba(59, 130, 246, 0.14);
+    --accent-line: rgba(59, 130, 246, 0.35);
+    --grid: rgba(255, 255, 255, 0.035);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #fff;
   }
 }
 
@@ -60,18 +161,12 @@ section[id] {
   scroll-margin-top: 4.5rem;
 }
 
-body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: var(--font-inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif);
-  transition: background-color 0.25s ease, color 0.25s ease;
-  overflow-x: hidden;
-}
+/* === Existing utilities (preserved) === */
 
 /* Background Grid Pattern */
 .bg-grid-pattern {
   background-size: 32px 32px;
-  background-image: 
+  background-image:
     linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
 }
@@ -104,6 +199,8 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
 }
+
+/* === Existing animations (preserved) === */
 
 /* Pipeline Animated Data Packet */
 @keyframes flowPacket {
@@ -138,6 +235,77 @@ body {
   animation: pulseGlow 3s ease-in-out infinite;
 }
 
+/* === Template utilities (new) === */
+
+@layer components {
+  /* Surface utilities */
+  .bg-surface { background-color: var(--bg); }
+  .bg-soft { background-color: var(--bg-soft); }
+  .border-line { border-color: var(--border); }
+  .border-soft { border-color: var(--border-soft); }
+  .text-primary { color: var(--text); }
+  .text-muted { color: var(--text-muted); }
+  .text-faint { color: var(--text-faint); }
+
+  /* Data grid background */
+  .data-grid {
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  /* Mono utility */
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-feature-settings: "tnum";
+  }
+
+  /* Animated flow line for SVG connectors */
+  .flow-line {
+    stroke: var(--accent);
+    stroke-dasharray: 6 6;
+    animation: flow-dash 1.2s linear infinite;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Table row grid */
+  .table-row-grid {
+    display: grid;
+    align-items: center;
+  }
+
+  /* Hover lift effect */
+  .hover-lift {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-line);
+    box-shadow: 0 0 0 1px var(--accent-line), 0 18px 40px -24px var(--accent);
+  }
+
+  /* Thin scrollbar */
+  .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 999px;
+  }
+}
+
 /* Reduced Motion Mode Support */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -146,4 +314,5 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .reveal { opacity: 1; transform: none; }
 }
