@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Geist, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { profileData } from '@/data/profile';
 
-const inter = Inter({
+const geist = Geist({
 	subsets: ['latin'],
-	variable: '--font-inter',
+	variable: '--font-geist-sans',
 	display: 'swap',
 });
 
@@ -85,12 +85,27 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<html lang="en" suppressHydrationWarning className="dark">
+		<html lang="en" suppressHydrationWarning>
 			<head>
-				<meta name="theme-color" content="#0a0d0f" />
+				<meta name="theme-color" content="#0d1416" />
+				<script
+					dangerouslySetInnerHTML={{
+						__html: `
+							(function() {
+								try {
+									var storedTheme = localStorage.getItem('theme');
+									var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+									if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+										document.documentElement.classList.add('dark');
+									}
+								} catch (error) {}
+							})();
+						`,
+					}}
+				/>
 			</head>
 			<body
-				className={`${inter.variable} ${jetbrainsMono.variable} antialiased min-h-screen`}
+				className={`${geist.variable} ${jetbrainsMono.variable} antialiased min-h-screen`}
 			>
 				<a
 					href="#main-content"

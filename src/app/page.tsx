@@ -12,25 +12,24 @@ import { ContactApiRequest } from '@/components/ContactApiRequest';
 import { Footer } from '@/components/Footer';
 
 export default function Home() {
-  return (
-    <main
-      id="main-content"
-      className="min-h-screen bg-surface text-primary relative selection:bg-accent selection:text-white"
-    >
-      <Navbar />
-      <SectionProgressRail />
+	return (
+		<>
+			<Navbar />
+			<SectionProgressRail />
 
-      <HeroPipeline />
-      <AboutSqlQuery />
-      <StackArchitectureMap />
-      <ProjectsSection />
-      <ExperienceSystemLog />
-      <LeadershipSection />
-      <EducationSection />
-      <ContactApiRequest />
+			<main id="main-content" className="relative min-h-screen bg-surface text-primary">
+				<HeroPipeline />
+				<AboutSqlQuery />
+				<StackArchitectureMap />
+				<ProjectsSection />
+				<ExperienceSystemLog />
+				<LeadershipSection />
+				<EducationSection />
+				<ContactApiRequest />
+			</main>
 
-      <Footer />
-    </main>
-  );
+			<Footer />
+		</>
+	);
 }
 
