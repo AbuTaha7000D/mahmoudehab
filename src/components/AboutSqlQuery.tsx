@@ -1,239 +1,243 @@
+'use client';
+
+import React from 'react';
+import Image from 'next/image';
+import { useTheme } from './ThemeProvider';
 import { profileData } from '@/data/profile';
-import { SectionHeader } from '@/components/SectionHeader';
-import { Panel } from '@/components/primitives';
 import {
-	CheckCircle,
-	Clock,
-	Database,
-	GitCommit,
-	Layers,
+	Cpu,
+	GraduationCap,
+	MapPin,
+	ShieldCheck,
+	Sparkles,
 } from 'lucide-react';
 
 export function AboutSqlQuery() {
+	const { theme } = useTheme();
+	const dark = theme === 'dark';
+
+	// Cohesive color tokens adhering to the Kube Labs-inspired design language with intentional dark/light contrast
+	const surfaceCard = dark ? 'bg-[#10141d]' : 'bg-[var(--bg-card)]';
+	const surfaceRaised = dark ? 'bg-[#131824]' : 'bg-[var(--bg-soft)]';
+	const surfaceSubtle = dark ? 'bg-[#0e121a]' : 'bg-[var(--bg-primary)]';
+	const borderMain = dark ? 'border-[#212836]' : 'border-[var(--border-color)]';
+	const borderDivider = dark ? 'border-[#212836]/60' : 'border-[var(--border-color)]';
+	const borderSubtle = dark ? 'border-[#212836]/40' : 'border-[var(--border-color)]/70';
+	const textHeading = dark ? 'text-white' : 'text-[var(--text-primary)]';
+	const textPrimary = dark ? 'text-[#e6e9ef]' : 'text-[var(--text-primary)]';
+	const textSecondary = dark ? 'text-[#c7cdd9]' : 'text-[var(--text-secondary)]';
+	const textMuted = dark ? 'text-[#8a93a6]' : 'text-[var(--text-muted)]';
+	const accentBlue = dark ? 'text-[#60a5fa]' : 'text-[#1d4ed8]';
+	const iconBlue = dark ? 'text-[#3b82f6]' : 'text-[#2563eb]';
+	const overlayBadge = dark
+		? 'bg-[#0b0e14]/85 text-white/90 border-white/10'
+		: 'bg-white/90 text-[var(--text-primary)] border-black/10';
+
 	return (
 		<section
 			id="about"
-			className="py-16 md:py-24 border-b border-line bg-surface"
+			className={`relative overflow-hidden border-b ${borderMain} ${dark ? 'bg-[#0b0e14]' : 'bg-[var(--bg-primary)]'
+				} pt-20 pb-20 sm:pt-24 sm:pb-24 lg:pt-28 lg:pb-28 transition-colors duration-200`}
 		>
-			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-				<SectionHeader
-					index="02 / 08"
-					stage="CONTEXT"
-					schema="SELECT * FROM about"
-					title="Engineering Rigor Applied to Data"
-					description="How my Computer & Control Engineering foundation translates into structured data analysis, reliable ETL workflows, and automation."
-				/>
+			{/* Architectural background: disciplined coordinate grid */}
+			<div
+				className="pointer-events-none absolute inset-0 opacity-[0.03] dark:opacity-[0.04]"
+				style={{
+					backgroundImage: `radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)`,
+					backgroundSize: '28px 28px',
+				}}
+				aria-hidden="true"
+			/>
 
-				<div className="mt-10 grid lg:grid-cols-[1.2fr_1fr] gap-6 items-start">
-					{/* Left Column: Narrative + Competency Cards */}
-					<div className="space-y-6">
-						<Panel className="p-6 sm:p-7 hover-lift">
-							<div className="mono text-[11px] uppercase tracking-[0.16em] text-faint mb-4">
-								{'// profile.readme'}
-							</div>
-							<div className="space-y-4 text-muted leading-relaxed text-sm">
-								<p>
-									I am an early-career{' '}
-									<strong className="text-primary font-semibold">
-										Data Analyst & Data Engineer
-									</strong>{' '}
-									graduated from Port Said University with a Bachelor of
-									Electrical Engineering in Computer & Control Engineering
-									(2025).
-								</p>
-								<p>
-									My primary technical focus is working with{' '}
-									<strong className="text-primary font-semibold">
-										Python and SQL
-									</strong>{' '}
-									to query, clean, and transform structured datasets, construct
-									dependable ETL/ELT workflows, and automate repetitive tasks.
-								</p>
-								<p>
-									Rather than treating data analysis solely as reporting, I
-									approach it from an engineering perspective: prioritizing data
-									integrity, modular script architecture, and reproducible
-									pipelines. My academic background instilled strong habits in
-									algorithms, computer systems, and problem-solving, while my
-									hands-on work with Linux and software development provides a
-									solid foundation for data infrastructure.
-								</p>
-							</div>
-						</Panel>
-
-						{/* Core Competencies Quick Cards */}
-						<div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-							<Panel className="p-4 hover-lift">
-								<Database className="w-4 h-4 text-accent mb-2" />
-								<h4 className="mono text-xs font-bold text-primary">
-									Data Analysis
-								</h4>
-								<p className="text-[11px] text-faint mt-1">
-									Cleaning, EDA, aggregation, and validation with Python & SQL.
-								</p>
-							</Panel>
-
-							<Panel className="p-4 hover-lift">
-								<Layers className="w-4 h-4 text-accent mb-2" />
-								<h4 className="mono text-xs font-bold text-primary">
-									Data Pipelines
-								</h4>
-								<p className="text-[11px] text-faint mt-1">
-									ETL concepts, relational schemas, and batch data processing.
-								</p>
-							</Panel>
-
-							<Panel className="p-4 hover-lift">
-								<GitCommit className="w-4 h-4 text-accent mb-2" />
-								<h4 className="mono text-xs font-bold text-primary">
-									Engineering
-								</h4>
-								<p className="text-[11px] text-faint mt-1">
-									CLI tooling, Linux shell scripting, and automation.
-								</p>
-							</Panel>
+			<div className="relative mx-auto max-w-[1200px] px-5 lg:px-8">
+				{/* Section Header */}
+				<div className={`mb-12 border-b ${borderMain} pb-8 sm:mb-14 lg:mb-16`}>
+					<div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+						<div className={`flex items-center gap-2 font-mono-code text-[11px] sm:text-xs uppercase tracking-[0.2em] ${accentBlue}`}>
+							<span>{'// ABOUT.ME'}</span>
+						</div>
+						<div className={`hidden sm:flex items-center gap-2 font-mono-code text-[10px] uppercase tracking-[0.16em] ${textMuted}`}>
+							<span className="h-1.5 w-1.5 rounded-full bg-[#3b82f6]" />
+							<span>SYSTEM ARCHITECTURE &amp; ANALYTICAL RIGOR</span>
 						</div>
 					</div>
 
-					{/* Right Column: SQL Terminal */}
-					<div className="bg-[var(--bg-terminal)] border border-line rounded-lg overflow-hidden shadow-lg font-mono-code text-xs">
-						{/* Console Header Bar */}
-						<div className="px-4 py-3 bg-[var(--terminal-header)] border-b border-line flex items-center justify-between">
-							<div className="flex items-center gap-2">
-								<div className="w-3 h-3 rounded-full bg-red-500/80" />
-								<div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-								<div className="w-3 h-3 rounded-full bg-green-500/80" />
-								<span className="ml-2 text-[11px] text-slate-400">
-									profile.sqlite
-								</span>
-							</div>
-							<span className="text-[10px] text-slate-400">READ-ONLY</span>
-						</div>
+					<h2
+						className={`text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.1] ${textHeading}`}
+						style={{ fontFamily: 'var(--font-space-grotesk), system-ui, sans-serif' }}
+					>
+						Engineering Rigor Applied to Data
+					</h2>
 
-						{/* SQL Code Input Panel */}
-						<div className="p-4 sm:p-5 bg-slate-950 text-slate-200 border-b border-slate-800">
-							<div className="flex items-start gap-3">
-								<div className="text-[#7a8ca3] select-none space-y-1 text-right text-xs">
-									<div>1</div>
-									<div>2</div>
-									<div>3</div>
-									<div>4</div>
-									<div>5</div>
-									<div>6</div>
-									<div>7</div>
+					<p className={`mt-3.5 max-w-2xl text-[1rem] sm:text-[1.0625rem] leading-relaxed ${textMuted}`}>
+						How a Bachelor’s foundation in Computer &amp; Control Engineering translates into
+						dependable ETL pipelines, structured relational schemas, and analytical precision.
+					</p>
+				</div>
+
+				{/* Asymmetric 2-Column Composition: Portrait Console + Narrative Architecture */}
+				<div className="grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] xl:grid-cols-[400px_minmax(0,1fr)] gap-10 lg:gap-12 xl:gap-16 items-start">
+					{/* LEFT COLUMN: The Portrait & Technical Identity Console */}
+					<div className="flex flex-col min-w-0 max-w-[440px] mx-auto lg:max-w-none w-full">
+						<div
+							className={`rounded-[6px] border ${borderMain} ${surfaceCard} shadow-sm overflow-hidden`}
+						>
+							{/* Console Title Bar */}
+							<div
+								className={`flex items-center justify-between gap-3 border-b ${borderMain} ${surfaceRaised} px-4 py-2.5`}
+							>
+								<div className="flex items-center gap-2 min-w-0">
+									<div className="flex items-center gap-1.5">
+										<span className="h-2 w-2 rounded-full bg-[#3b82f6]" />
+										<span className="h-2 w-2 rounded-full bg-[#2e3748]" />
+										<span className="h-2 w-2 rounded-full bg-[#2e3748]" />
+									</div>
+									<span className={`font-mono-code text-[11px] uppercase tracking-[0.16em] ${textSecondary} truncate`}>
+										engineer_id: mahmoud_ehab
+									</span>
+								</div>
+								<div className={`shrink-0 font-mono-code text-[10px] uppercase tracking-[0.14em] ${accentBlue}`}>
+									{'B.Sc. // 2025'}
+								</div>
+							</div>
+
+							{/* Portrait Frame with deliberate technical aspect ratio & intentional crop */}
+							<div className={`relative aspect-[4/4.6] w-full overflow-hidden ${surfaceSubtle} border-b ${borderMain}`}>
+								<Image
+									src="/mahmoudehab/images/profile.png"
+									alt="Portrait of Mahmoud Ehab, Data Analyst & Data Engineer"
+									fill
+									sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1023px) 440px, (max-width: 1279px) 380px, 400px"
+									className="object-cover object-[center_16%] transition-transform duration-300 hover:scale-[1.015]"
+								/>
+								<div
+									className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 dark:opacity-80"
+									aria-hidden="true"
+								/>
+								<div className={`absolute bottom-2.5 left-3 font-mono-code text-[10px] uppercase tracking-[0.16em] px-2 py-0.5 rounded-[2px] backdrop-blur-xs border ${overlayBadge}`}>
+									Mahmoud Ehab Hussein
+								</div>
+							</div>
+
+							{/* Structured Engineering Spec Sheet (attached under portrait) */}
+							<div className="p-4 space-y-2.5 font-mono-code text-[11px]">
+								<div className={`flex items-center justify-between pb-1 border-b ${borderDivider} text-[10px] uppercase tracking-[0.16em] ${textMuted}`}>
+									<span>SPECIFICATION</span>
+									<span>PROFILE_RECORD</span>
 								</div>
 
-								<pre className="text-xs text-slate-200 leading-relaxed overflow-x-auto">
-									<span className="text-cyan-400">SELECT</span>{'\n'}
-									{'  '}
-									<span className="text-slate-300">name,</span>{'\n'}
-									{'  '}
-									<span className="text-slate-300">role,</span>{'\n'}
-									{'  '}
-									<span className="text-slate-300">core_focus,</span>{'\n'}
-									{'  '}
-									<span className="text-slate-300">key_technologies,</span>{'\n'}
-									{'  '}
-									<span className="text-slate-300">foundation</span>{'\n'}
-									<span className="text-cyan-400">FROM</span>{' '}
-									<span className="text-emerald-400">candidate_profile</span>{'\n'}
-									<span className="text-cyan-400">WHERE</span>{' '}
-									<span className="text-slate-300">open_to_work</span> ={' '}
-									<span className="text-amber-400">TRUE</span>;
-								</pre>
+								<div className="flex items-start justify-between gap-3">
+									<span className={`${textMuted} uppercase tracking-[0.12em] shrink-0 flex items-center gap-1.5`}>
+										<Cpu className={`h-3 w-3 ${iconBlue}`} />
+										ROLE
+									</span>
+									<span className={`text-right ${textPrimary} font-medium`}>
+										Data Analyst &amp; Data Engineer
+									</span>
+								</div>
+
+								<div className="flex items-start justify-between gap-3">
+									<span className={`${textMuted} uppercase tracking-[0.12em] shrink-0 flex items-center gap-1.5`}>
+										<GraduationCap className={`h-3 w-3 ${iconBlue}`} />
+										DEGREE
+									</span>
+									<span className={`text-right ${textSecondary}`}>
+										B.Sc. Computer &amp; Control Eng
+									</span>
+								</div>
+
+								<div className="flex items-start justify-between gap-3">
+									<span className={`${textMuted} uppercase tracking-[0.12em] shrink-0 flex items-center gap-1.5`}>
+										<MapPin className={`h-3 w-3 ${iconBlue}`} />
+										LOCATION
+									</span>
+									<span className={`text-right ${textSecondary}`}>
+										{profileData.location}
+									</span>
+								</div>
+
+								<div className="flex items-start justify-between gap-3">
+									<span className={`${textMuted} uppercase tracking-[0.12em] shrink-0 flex items-center gap-1.5`}>
+										<ShieldCheck className={`h-3 w-3 ${iconBlue}`} />
+										PRINCIPLE
+									</span>
+									<span className={`text-right font-medium ${accentBlue}`}>
+										Data Integrity &amp; Automation
+									</span>
+								</div>
+							</div>
+
+							{/* Frame Footer status */}
+							<div
+								className={`border-t ${borderMain} ${surfaceRaised} px-4 py-2 flex items-center justify-between font-mono-code text-[10px] uppercase tracking-[0.14em] ${textMuted}`}
+							>
+								<span>PORT SAID UNIVERSITY</span>
+								<span className={`${dark ? 'text-emerald-400' : 'text-[#13704f]'} font-medium`}>CLASS OF 2025</span>
 							</div>
 						</div>
+					</div>
 
-						{/* Execution Status Line */}
-						<div className="px-4 py-2 bg-slate-900 border-b border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
-							<div className="flex items-center gap-3">
-								<span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
-									<CheckCircle className="w-3.5 h-3.5" />
-									QUERY SUCCESS
-								</span>
-								<span className="flex items-center gap-1">
-									<Clock className="w-3 h-3 text-slate-500" />
-									1 row in set (0.002s)
-								</span>
-							</div>
+					{/* RIGHT COLUMN: Narrative & Engineering Architecture */}
+					<div className="flex flex-col min-w-0">
+						{/* Lead Philosophy Statement (Space Grotesk) */}
+						<h3
+							className={`text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-snug ${textHeading}`}
+							style={{ fontFamily: 'var(--font-space-grotesk), system-ui, sans-serif' }}
+						>
+							I treat data not merely as numbers to chart, but as software systems to architect,
+							validate, and maintain.
+						</h3>
+
+						{/* Human Narrative Prose */}
+						<div className={`mt-5 space-y-4 text-[0.9375rem] sm:text-[1rem] leading-relaxed ${textMuted}`}>
+							<p>
+								I am an early-career{' '}
+								<strong className={`font-semibold ${textPrimary}`}>
+									Data Analyst &amp; Data Engineer
+								</strong>{' '}
+								graduated from Port Said University with a Bachelor of Electrical Engineering in{' '}
+								<strong className={`font-semibold ${textPrimary}`}>
+									Computer &amp; Control Engineering (2025)
+								</strong>
+								. My daily technical practice focuses on writing Python and SQL to query, clean, and transform
+								structured datasets, construct dependable ETL/ELT pipelines, and automate operational workflows.
+							</p>
+							<p>
+								Rather than treating data analysis solely as reporting, I approach it with the rigor of software
+								engineering: prioritizing data integrity, modular script architecture, and reproducible pipelines.
+								My academic background instilled strong habits in algorithms, computer systems, and structured
+								problem-solving, while hands-on work with Linux environments and relational databases enables me to bridge
+								the gap between raw data sources and actionable analytics.
+							</p>
 						</div>
 
-						{/* Query Result Dataset Table */}
-						<div className="p-4 sm:p-5 bg-slate-950/90 overflow-x-auto">
-							<div className="border border-slate-800 rounded overflow-hidden">
-								<table className="w-full text-left font-mono-code text-xs">
-									<thead>
-										<tr className="bg-slate-900 border-b border-slate-800 text-slate-400">
-											<th className="p-2.5 border-r border-slate-800 w-1/3">
-												FIELD
-											</th>
-											<th className="p-2.5">VALUE</th>
-										</tr>
-									</thead>
-									<tbody className="divide-y divide-slate-800 text-slate-200">
-										<tr>
-											<td className="p-2.5 font-bold text-cyan-400 border-r border-slate-800 bg-slate-900/40">
-												name
-											</td>
-											<td className="p-2.5 text-amber-300">
-												{profileData.name}
-											</td>
-										</tr>
-										<tr>
-											<td className="p-2.5 font-bold text-cyan-400 border-r border-slate-800 bg-slate-900/40">
-												role
-											</td>
-											<td className="p-2.5 text-slate-200 font-semibold">
-												Data Analyst & Data Engineer
-											</td>
-										</tr>
-										<tr>
-											<td className="p-2.5 font-bold text-cyan-400 border-r border-slate-800 bg-slate-900/40">
-												core_focus
-											</td>
-											<td className="p-2.5 text-slate-300">
-												Data Analysis, Data Processing, ETL Pipelines &
-												Automation
-											</td>
-										</tr>
-										<tr>
-											<td className="p-2.5 font-bold text-cyan-400 border-r border-slate-800 bg-slate-900/40">
-												key_technologies
-											</td>
-											<td className="p-2.5">
-												<div className="flex flex-wrap gap-1">
-													<span className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 text-[10px] border border-slate-700">
-														Python
-													</span>
-													<span className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 text-[10px] border border-slate-700">
-														SQL
-													</span>
-													<span className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 text-[10px] border border-slate-700">
-														Pandas
-													</span>
-													<span className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 text-[10px] border border-slate-700">
-														NumPy
-													</span>
-													<span className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 text-[10px] border border-slate-700">
-														PostgreSQL
-													</span>
-													<span className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 text-[10px] border border-slate-700">
-														Git
-													</span>
-												</div>
-											</td>
-										</tr>
-										<tr>
-											<td className="p-2.5 font-bold text-cyan-400 border-r border-slate-800 bg-slate-900/40">
-												foundation
-											</td>
-											<td className="p-2.5 text-slate-300">
-												B.Sc. in Computer & Control Engineering (2025) • Linux
-												& Systems
-											</td>
-										</tr>
-									</tbody>
-								</table>
+						{/* Structured Technical Specifications Table */}
+						<div className={`mt-8 rounded-[4px] border ${borderMain} ${surfaceRaised} p-4 font-mono-code text-xs`}>
+							<div className={`flex items-center justify-between pb-2 mb-2 border-b ${borderDivider} text-[10px] uppercase tracking-[0.16em] ${textMuted}`}>
+								<span className="flex items-center gap-1.5">
+									<Sparkles className={`h-3 w-3 ${iconBlue}`} />
+									SYSTEM_SPECIFICATION: technical_competencies
+								</span>
+								<span className={accentBlue}>FACTUAL_DATA</span>
+							</div>
+
+							<div className="space-y-2 text-[11px]">
+								<div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-3 py-1">
+									<span className={`${textMuted} uppercase tracking-[0.12em]`}>PRIMARY STACK:</span>
+									<span className={textPrimary}>Python (Pandas, NumPy) · SQL (PostgreSQL, SQLite)</span>
+								</div>
+								<div className={`grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-3 py-1 border-t ${borderSubtle}`}>
+									<span className={`${textMuted} uppercase tracking-[0.12em]`}>CORE DISCIPLINES:</span>
+									<span className={textSecondary}>ETL/ELT Workflows · Relational Schema Design · EDA &amp; Cleaning</span>
+								</div>
+								<div className={`grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-3 py-1 border-t ${borderSubtle}`}>
+									<span className={`${textMuted} uppercase tracking-[0.12em]`}>SYSTEMS &amp; TOOLING:</span>
+									<span className={textSecondary}>Linux Shell Scripting · Docker Fundamentals · Git Version Control</span>
+								</div>
+								<div className={`grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-3 py-1 border-t ${borderSubtle}`}>
+									<span className={`${textMuted} uppercase tracking-[0.12em]`}>ACADEMIC FOCUS:</span>
+									<span className={textSecondary}>Computer &amp; Control Engineering (Algorithms, Automata &amp; Control)</span>
+								</div>
 							</div>
 						</div>
 					</div>
