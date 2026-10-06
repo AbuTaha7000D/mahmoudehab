@@ -2,6 +2,21 @@ import { Experience, Education, Certification, VolunteerRole, Achievement } from
 
 export const experienceData: Experience[] = [
   {
+    id: 'exp-freelance-yard',
+    role: 'Project Coordinator',
+    company: 'Freelance Yard',
+    location: 'Remote',
+    period: 'Oct 2026 — Present',
+    summary:
+      'Coordinates lecture schedules, attendance, and session requirements while supporting instructors and students before and during online lectures.',
+    highlights: [
+      'Coordinate with students and instructors regarding lecture schedules, attendance, and session-related requirements.',
+      'Support instructors and students before and during online lectures to ensure smooth session delivery.',
+      'Manage the online session environment and handle technical or organizational issues that arise during lectures.',
+      'Coordinate communication between students, instructors, and the relevant team to keep sessions organized and running smoothly.',
+    ],
+  },
+  {
     id: 'exp-almentor',
     role: 'Site Coordinator',
     company: 'Almentor Egypt',
@@ -95,4 +110,3 @@ export const volunteerData: VolunteerRole[] = [
       'Contributed to national collegiate programming contest operations, coordinating venue logistics and assisting organizers and contestants during live competition rounds.',
   },
 ];
-
