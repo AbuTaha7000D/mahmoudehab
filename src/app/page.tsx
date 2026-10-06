@@ -20,11 +20,11 @@ export default function Home() {
 			<main id="main-content" className="relative min-h-screen bg-surface text-primary">
 				<HeroPipeline />
 				<AboutSqlQuery />
+				<ExperienceSystemLog />
 				<StackArchitectureMap />
 				<ProjectsSection />
-				<ExperienceSystemLog />
-				<LeadershipSection />
 				<EducationSection />
+				<LeadershipSection />
 				<ContactApiRequest />
 			</main>
 
@@ -32,4 +32,3 @@ export default function Home() {
 		</>
 	);
 }
-

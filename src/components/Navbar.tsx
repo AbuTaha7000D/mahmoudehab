@@ -6,14 +6,11 @@ import { navigationData } from '@/data/navigation';
 import { profileData } from '@/data/profile';
 import { ArrowDownToLine, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 
-const sectionOrder = ['ABOUT', 'EXPERIENCE', 'SKILLS', 'PROJECTS', 'EDUCATION', 'LEADERSHIP', 'CONTACT'];
-const sections = [...navigationData]
-	.sort((a, b) => sectionOrder.indexOf(a.label) - sectionOrder.indexOf(b.label))
-	.map((item, index) => ({
-		...item,
-		number: String(index + 1).padStart(2, '0'),
-		label: item.label[0] + item.label.slice(1).toLowerCase(),
-	}));
+const sections = navigationData.map((item, index) => ({
+	...item,
+	number: String(index + 1).padStart(2, '0'),
+	label: item.label[0] + item.label.slice(1).toLowerCase(),
+}));
 
 const cvPath = '/mahmoudehab/cv/Mahmoud_Ehab_CV_2026.pdf';
 
