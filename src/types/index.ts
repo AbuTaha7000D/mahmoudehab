@@ -44,7 +44,6 @@ export interface Project {
   whatIBuilt: string;
   technologies: string[];
   relevantConcepts: string[];
-  stacks: string[];
   highlights: string[];
   github?: string;
 }
@@ -70,4 +69,3 @@ export interface NavigationItem {
   label: string;
   href: string;
 }
-

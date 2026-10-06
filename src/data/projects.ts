@@ -29,14 +29,13 @@ export const projectsData: Project[] = [
       'Full-Stack Software Architecture',
       'Containerized Development (Docker)',
     ],
-    stacks: ['TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Vue 3', 'Ionic', 'Python', 'Docker'],
     highlights: [
       'Designed and executed relational database schemas and migrations in PostgreSQL using Prisma ORM.',
       'Constructed backend API endpoints to serve client requests and interface with food classification logic.',
       'Developed mobile UI components with Ionic and Vue 3, integrating device camera and client-side validation.',
       'Completed as the final graduation project for the Bachelor of Electrical Engineering (Computer & Control Engineering).',
     ],
-    github: 'https://github.com/ZingerEngineer/snack_n_track',
+    github: 'https://github.com/ramyyasser21102/snack_n_track',
   },
   {
     id: 'downv',
@@ -52,12 +51,11 @@ export const projectsData: Project[] = [
     relevantConcepts: [
       'Python CLI Development',
       'Media Metadata Extraction & Parsing',
-      'Stream Processing & Audio Extraction',
+      'Media Stream Processing & Audio Extraction',
       'Local History State Tracking & Query Filtering',
       'Process Automation & Subprocess Execution',
       'Automated Testing (Pytest)',
     ],
-    stacks: ['Python', 'yt-dlp', 'FFmpeg', 'CLI', 'Pytest'],
     highlights: [
       'Constructed a clean CLI with interactive quality selection, audio extraction, and batch playlist support.',
       'Implemented duplicate detection and a persistent local download history with search, count, and inspection commands.',
@@ -71,7 +69,7 @@ export const projectsData: Project[] = [
     title: 'addch',
     subtitle: 'Personal Project | Go CLI Toolkit',
     description:
-      'A fast, cross-platform Go command-line suite for lossless chapter embedding, removal, and extraction in video files.',
+      'A cross-platform Go command-line suite for lossless chapter embedding, removal, and extraction in video files.',
     problem:
       'Embedding chapter markers into video files without re-encoding typically requires crafting complex, non-intuitive FFmpeg metadata syntax by hand, risking errors and broken timestamps.',
     whatIBuilt:
@@ -85,10 +83,9 @@ export const projectsData: Project[] = [
       'Error Handling & Defensive Validation',
       'Cross-Platform Architecture (Linux, macOS, Windows)',
     ],
-    stacks: ['Go', 'FFmpeg', 'FFprobe', 'CLI', 'Automation'],
     highlights: [
       'Engineered a custom chapter file parser supporting millisecond precision, timestamp chronological validation, and UTF-8 BOM handling.',
-      'Executed lossless stream-copy remuxing via FFmpeg without re-encoding, preserving 100% video and audio quality.',
+      'Used FFmpeg stream-copy remuxing to add chapters without re-encoding the video or audio streams.',
       'Implemented clean 3-part architecture: addch (embed), rmch (strip), and getch (extract to stdout or sidecar).',
       'Provided test suites (`make test`) and static analysis (`make vet`) covering unit and FFmpeg integration workflows.',
     ],
@@ -112,7 +109,6 @@ export const projectsData: Project[] = [
       'Desktop Environment Configuration',
       'Defensive Shell Scripting',
     ],
-    stacks: ['Bash', 'Linux', 'Automation', 'System Administration'],
     highlights: [
       'Automated post-installation software provisioning across multiple Linux distributions.',
       'Configured GNOME desktop settings, shell customizations, font installations, and terminal profiles.',
@@ -121,4 +117,3 @@ export const projectsData: Project[] = [
     github: 'https://github.com/AbuTaha7000D/linux-postinstall',
   },
 ];
-
