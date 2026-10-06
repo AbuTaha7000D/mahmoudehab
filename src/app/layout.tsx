@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Geist, JetBrains_Mono } from 'next/font/google';
+import { Geist, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { profileData } from '@/data/profile';
@@ -13,6 +13,12 @@ const geist = Geist({
 const jetbrainsMono = JetBrains_Mono({
 	subsets: ['latin'],
 	variable: '--font-mono',
+	display: 'swap',
+});
+
+const spaceGrotesk = Space_Grotesk({
+	subsets: ['latin'],
+	variable: '--font-space-grotesk',
 	display: 'swap',
 });
 
@@ -105,7 +111,7 @@ export default function RootLayout({
 				/>
 			</head>
 			<body
-				className={`${geist.variable} ${jetbrainsMono.variable} antialiased min-h-screen`}
+				className={`${geist.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} antialiased min-h-screen`}
 			>
 				<a
 					href="#main-content"
