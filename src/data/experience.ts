@@ -40,7 +40,7 @@ export const leadershipData: Achievement[] = [
     title: 'IEEE PSU Student Branch Relaunch',
     role: 'Founding Team Member (Relaunch Team) & Secretary',
     organization: 'IEEE Port Said University Student Branch',
-    year: '2023 — 2024',
+    year: '2023 — 2025',
     description:
       'Part of the founding team that relaunched IEEE Port Said University Student Branch after a multi-year period of inactivity, helping rebuild the community and resume its technical sessions, competitions, and activities. Served officially as Secretary on the new Board.',
     highlights: [
@@ -97,7 +97,7 @@ export const volunteerData: VolunteerRole[] = [
     id: 'vol-acpc',
     role: 'Technical Event Volunteer',
     organization: 'Africa and Arab Collegiate Programming Contest (ACPC)',
-    period: 'Dec 2023 — Dec 2024',
+    period: 'Dec 2023 — Dec 2025',
     summary:
       'Supported competitive programming contest operations, assisted participating teams with on-site needs, and helped resolve technical and logistical bottlenecks during the event.',
   },
