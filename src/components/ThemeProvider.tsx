@@ -13,12 +13,22 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-	const [theme, setThemeState] = useState<Theme>(() => {
-		if (typeof window !== 'undefined') {
-			return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-		}
-		return 'dark';
-	});
+	const [theme, setThemeState] = useState<Theme>('dark');
+
+	useEffect(() => {
+		const preferredTheme = (() => {
+			if (typeof window === 'undefined') return 'dark';
+			const storedTheme = localStorage.getItem('theme');
+			if (storedTheme === 'dark' || storedTheme === 'light') return storedTheme;
+			return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		})();
+
+		// This is required to sync the theme after hydration without a visible flash.
+		// eslint-disable-next-line react-hooks/set-state-in-effect
+		setThemeState(preferredTheme);
+		document.documentElement.classList.toggle('dark', preferredTheme === 'dark');
+		document.documentElement.style.colorScheme = preferredTheme;
+	}, []);
 
 	const setTheme = (newTheme: Theme) => {
 		setThemeState(newTheme);
@@ -32,6 +42,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 		} else {
 			document.documentElement.classList.remove('dark');
 		}
+		document.documentElement.style.colorScheme = newTheme;
 	};
 
 	const toggleTheme = () => {

@@ -8,17 +8,17 @@
 	--font-sans: var(--font-geist-sans), system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-	/* Cyan accent ramp for the data-focused interface */
-	--color-accent-50: #ecfeff;
-	--color-accent-100: #cffafe;
-	--color-accent-200: #a5f3fc;
-	--color-accent-300: #67e8f9;
-	--color-accent-400: #22d3ee;
-	--color-accent-500: #06b6d4;
-	--color-accent-600: #0891b2;
-	--color-accent-700: #0e7490;
-	--color-accent-800: #155e75;
-	--color-accent-900: #164e63;
+	/* Blue accent ramp for data infrastructure interface */
+	--color-accent-50: #eff6ff;
+	--color-accent-100: #dbeafe;
+	--color-accent-200: #bfdbfe;
+	--color-accent-300: #93c5fd;
+	--color-accent-400: #60a5fa;
+	--color-accent-500: #3b82f6;
+	--color-accent-600: #2563eb;
+	--color-accent-700: #1d4ed8;
+	--color-accent-800: #1e40af;
+	--color-accent-900: #1e3a8a;
 
 	/* Accent as Tailwind color (enables bg-accent, text-accent, border-accent + opacity modifiers) */
 	--color-accent: var(--accent);
@@ -97,83 +97,83 @@
 
 @layer base {
 	:root {
-		/* === Existing portfolio variables (preserved) === */
-		--bg-primary: #f4f7f7;
+		/* === Unified portfolio variables === */
+		--bg-primary: #f8fafc;
 		--bg-secondary: #ffffff;
 		--bg-card: #ffffff;
-		--bg-card-hover: #eaf1f1;
-		--bg-terminal: #101a1d;
-		--border-color: #d7e1e1;
-		--border-subtle: #b8cbcc;
-		--border-accent: #087d88;
+		--bg-card-hover: #f1f5f9;
+		--bg-terminal: #0b0e14;
+		--border-color: #e2e8f0;
+		--border-subtle: #cbd5e1;
+		--border-accent: #2563eb;
 
-		--text-primary: #142528;
-		--text-secondary: #40585b;
-		--text-muted: #526a6d;
-		--text-accent: #087d88;
+		--text-primary: #0f172a;
+		--text-secondary: #334155;
+		--text-muted: #64748b;
+		--text-accent: #1d4ed8;
 
-		--accent-cyan: #087d88;
+		--accent-cyan: #2563eb;
 		--accent-emerald: #16805b;
 		--accent-violet: #7450a8;
 		--accent-amber: #a96714;
 
-		--grid-color: rgba(20, 37, 40, 0.045);
-		--glow-color: rgba(8, 125, 136, 0.14);
-		--terminal-header: #1b2b2e;
+		--grid-color: rgba(15, 23, 42, 0.04);
+		--glow-color: rgba(37, 99, 235, 0.12);
+		--terminal-header: #1e293b;
 		--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 		--shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 
-		/* === Template design tokens (new) === */
-		--bg: #f4f7f7;
-		--bg-soft: #edf2f2;
-		--border: #d7e1e1;
-		--border-soft: #e5ecec;
-		--text: #142528;
-		--text-faint: #5d7074;
-		--accent: #087d88;
-		--accent-soft: rgba(8, 125, 136, 0.1);
-		--accent-line: rgba(8, 125, 136, 0.32);
-		--grid: rgba(20, 37, 40, 0.045);
+		/* === Template design tokens === */
+		--bg: #f8fafc;
+		--bg-soft: #f1f5f9;
+		--border: #e2e8f0;
+		--border-soft: #f1f5f9;
+		--text: #0f172a;
+		--text-faint: #94a3b8;
+		--accent: #2563eb;
+		--accent-soft: rgba(37, 99, 235, 0.08);
+		--accent-line: rgba(37, 99, 235, 0.3);
+		--grid: rgba(15, 23, 42, 0.04);
 	}
 
 	.dark {
-		/* === Existing portfolio variables (preserved) === */
-		--bg-primary: #0d1416;
-		--bg-secondary: #111b1d;
-		--bg-card: #142022;
-		--bg-card-hover: #1b2b2d;
-		--bg-terminal: #0a1113;
-		--border-color: #263638;
-		--border-subtle: #3c5456;
-		--border-accent: #60c4cb;
+		/* === Unified portfolio variables (Kube Labs dark blue-black) === */
+		--bg-primary: #0b0e14;
+		--bg-secondary: #10141d;
+		--bg-card: #10141d;
+		--bg-card-hover: #131824;
+		--bg-terminal: #0b0e14;
+		--border-color: #212836;
+		--border-subtle: #2e3748;
+		--border-accent: #3b82f6;
 
-		--text-primary: #e7f0ef;
-		--text-secondary: #b4c5c5;
-		--text-muted: #9bb0b0;
-		--text-accent: #68d1d1;
+		--text-primary: #e6e9ef;
+		--text-secondary: #c7cdd9;
+		--text-muted: #8a93a6;
+		--text-accent: #60a5fa;
 
-		--accent-cyan: #68d1d1;
-		--accent-emerald: #64c8a4;
-		--accent-violet: #bea5ef;
-		--accent-amber: #edbd74;
+		--accent-cyan: #60a5fa;
+		--accent-emerald: #34d399;
+		--accent-violet: #a78bfa;
+		--accent-amber: #fbbf24;
 
-		--grid-color: rgba(190, 220, 220, 0.04);
-		--glow-color: rgba(96, 196, 203, 0.15);
-		--terminal-header: #142022;
+		--grid-color: rgba(230, 233, 239, 0.035);
+		--glow-color: rgba(59, 130, 246, 0.15);
+		--terminal-header: #10141d;
 		--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
 		--shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
 
-		/* === Template design tokens (new) === */
-		--bg: #0d1416;
-		--bg-soft: #111b1d;
-		--border: #263638;
-		--border-soft: #1c2b2d;
-		--text: #e7f0ef;
-		--text-faint: #91a6a7;
-		--accent: #60c4cb;
-		--accent-soft: rgba(96, 196, 203, 0.13);
-		--accent-line: rgba(96, 196, 203, 0.38);
-		--grid: rgba(190, 220, 220, 0.04);
+		/* === Template design tokens === */
+		--bg: #0b0e14;
+		--bg-soft: #131824;
+		--border: #212836;
+		--border-soft: #212836;
+		--text: #e6e9ef;
+		--text-faint: #7b8494;
+		--accent: #3b82f6;
+		--accent-soft: rgba(59, 130, 246, 0.12);
+		--accent-line: rgba(59, 130, 246, 0.35);
+		--grid: rgba(230, 233, 239, 0.035);
 	}
 
 	html {
