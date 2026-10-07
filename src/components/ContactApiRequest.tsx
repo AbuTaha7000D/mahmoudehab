@@ -3,22 +3,21 @@
 import React, { useState } from 'react';
 import { profileData } from '@/data/profile';
 import { LinkedinIcon } from '@/components/icons/LinkedinIcon';
-import { SectionHeader } from '@/components/SectionHeader';
-import { Panel, PanelHeader } from '@/components/primitives';
+import { useTheme } from '@/components/ThemeProvider';
 import {
-	Terminal,
-	Send,
+	ArrowUpRight,
+	BarChart3,
 	CheckCircle2,
-	Mail,
 	Code2,
 	MapPin,
-	Phone,
-	BarChart3,
+	Send,
 } from 'lucide-react';
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
 export function ContactApiRequest() {
+	const { theme } = useTheme();
+	const dark = theme === 'dark';
 	const [formData, setFormData] = useState({
 		name: '',
 		email: '',
@@ -28,7 +27,22 @@ export function ContactApiRequest() {
 	const [status, setStatus] = useState<FormStatus>('idle');
 	const [errorMessage, setErrorMessage] = useState('');
 
-	const handleSubmit = async (e: React.FormEvent) => {
+	const sectionBg = dark ? 'bg-[#0b0e14]' : 'bg-[var(--bg-primary)]';
+	const border = dark ? 'border-[#212836]' : 'border-[var(--border-color)]';
+	const divider = dark ? 'border-[#212836]/70' : 'border-[var(--border-color)]';
+	const surface = dark ? 'bg-[#10141d]' : 'bg-[var(--bg-card)]';
+	const surfaceRaised = dark ? 'bg-[#131824]' : 'bg-[var(--bg-soft)]';
+	const inputSurface = dark ? 'bg-[#0e121a]' : 'bg-[var(--bg-primary)]';
+	const inputBorder = dark ? 'border-[#212836]' : 'border-[var(--border-color)]';
+	const heading = dark ? 'text-white' : 'text-[var(--text-primary)]';
+	const primary = dark ? 'text-[#e6e9ef]' : 'text-[var(--text-primary)]';
+	const secondary = dark ? 'text-[#c7cdd9]' : 'text-[var(--text-secondary)]';
+	const muted = dark ? 'text-[#8a93a6]' : 'text-[var(--text-muted)]';
+	const accent = dark ? 'text-[#60a5fa]' : 'text-[#1d4ed8]';
+	const iconAccent = dark ? 'text-[#60a5fa]' : 'text-[#2563eb]';
+	const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] focus-visible:ring-offset-2';
+
+	const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		if (!formData.name || !formData.email || !formData.message) return;
 
@@ -52,7 +66,6 @@ export function ContactApiRequest() {
 				setFormData({ name: '', email: '', subject: '', message: '' });
 			} else {
 				const data = await res.json().catch(() => null);
-				// Formspree returns { errors: [{ message }] }; fall back gracefully.
 				const detail =
 					data?.errors?.[0]?.message ?? data?.error ?? 'Something went wrong. Please try again.';
 				setStatus('error');
@@ -64,260 +77,183 @@ export function ContactApiRequest() {
 		}
 	};
 
+	const updateField = (field: keyof typeof formData, value: string) => {
+		setFormData((current) => ({ ...current, [field]: value }));
+		if (status === 'error') {
+			setStatus('idle');
+			setErrorMessage('');
+		}
+	};
+
+	const inputClass = `w-full min-h-11 rounded-[4px] border ${inputBorder} ${inputSurface} px-3.5 py-2.5 text-sm ${primary} ${dark ? 'placeholder:text-[#8a93a6]' : 'placeholder:text-[var(--text-muted)]'} ${focusRing} focus-visible:ring-offset-2 ${dark ? 'focus-visible:ring-offset-[#10141d]' : 'focus-visible:ring-offset-white'} transition-colors`;
+	const labelClass = `mb-1.5 block text-xs font-medium ${secondary}`;
+	const socialLinkClass = `inline-flex min-h-11 items-center gap-2 border-b ${divider} py-2 font-mono-code text-xs uppercase tracking-[0.08em] ${secondary} transition-colors ${dark ? 'hover:text-[#60a5fa]' : 'hover:text-[#1d4ed8]'} hover:border-[#3b82f6]/50 ${focusRing} focus-visible:ring-offset-2 ${dark ? 'focus-visible:ring-offset-[#0b0e14]' : 'focus-visible:ring-offset-[var(--bg-primary)]'}`;
+
 	return (
 		<section
 			id="contact"
-			className="relative overflow-hidden py-16 md:py-24 border-b border-line bg-surface"
+			className={`relative border-b ${border} ${sectionBg} py-20 transition-colors duration-200 sm:py-24 lg:py-28`}
 		>
-			{/* Centered accent blur glow */}
-			<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-[36rem] rounded-full bg-accent/10 blur-[120px] pointer-events-none" />
+			<div className="mx-auto max-w-[1200px] px-5 lg:px-8">
+				<header className={`mb-10 border-b ${border} pb-7 sm:mb-12 sm:pb-8 lg:mb-14`}>
+					<div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+						<p className={`font-mono-code text-[11px] uppercase tracking-[0.2em] sm:text-xs ${accent}`}>
+							{'// CONTACT'}
+						</p>
+						<p className={`hidden items-center gap-2 font-mono-code text-[10px] uppercase tracking-[0.16em] sm:flex ${muted}`}>
+							<span className="h-1.5 w-1.5 rounded-full bg-[#3b82f6]" aria-hidden="true" />
+							Direct channels · message form
+						</p>
+					</div>
+					<h2
+						className={`text-3xl font-semibold leading-[1.1] tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem] ${heading}`}
+						style={{ fontFamily: 'var(--font-space-grotesk), system-ui, sans-serif' }}
+					>
+						Let’s Connect
+					</h2>
+					<p className={`mt-3.5 max-w-2xl text-base leading-relaxed ${muted}`}>
+						Open to entry-level Data Analyst &amp; Data Engineer opportunities. Reach out via direct channels or send a message below.
+					</p>
+				</header>
 
-			<div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-				<SectionHeader
-					index="08 / 08"
-					stage="SINK"
-					schema="INSERT INTO contacts (sender, message) VALUES (?, ?)"
-					title="Let&apos;s Connect"
-					description="Open to entry-level Data Analyst & Data Engineer opportunities. Reach out via direct channels or send a message below."
-				/>
+				<div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+					<div className="min-w-0 lg:col-span-5">
+						<div className={`border-t-2 border-[#3b82f6] pt-4`}>
+							<p className={`font-mono-code text-[10px] uppercase tracking-[0.16em] ${accent}`}>
+								Primary channel
+							</p>
+							<a
+								href={`mailto:${profileData.email}`}
+								aria-label={`Email Mahmoud at ${profileData.email}`}
+								className={`group mt-2 inline-flex max-w-full items-start gap-2 text-lg font-semibold leading-snug tracking-[-0.02em] ${primary} transition-colors ${dark ? 'hover:text-[#60a5fa]' : 'hover:text-[#1d4ed8]'} ${focusRing} focus-visible:ring-offset-4 ${dark ? 'focus-visible:ring-offset-[#0b0e14]' : 'focus-visible:ring-offset-[var(--bg-primary)]'} sm:text-xl`}
+							>
+								<span className="break-all">{profileData.email}</span>
+								<ArrowUpRight className={`mt-1 h-4 w-4 shrink-0 ${iconAccent}`} aria-hidden="true" />
+							</a>
+						</div>
 
-				<div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-					{/* Left Column: Direct Links & Contact Info */}
-					<div className="lg:col-span-5">
-						<Panel className="overflow-hidden hover-lift">
-							<PanelHeader
-								title="DIRECT CHANNELS"
-								right={<Terminal className="w-4 h-4 text-accent" />}
-							/>
-							<div className="p-6 space-y-3">
-								{/* Email */}
-								<a
-									href={`mailto:${profileData.email}`}
-									className="flex items-center gap-3 p-3 rounded bg-soft border border-soft hover:border-accent/50 transition-all group"
-								>
-									<Mail className="w-4 h-4 text-accent flex-shrink-0" />
-									<div className="min-w-0">
-										<span className="text-faint block text-[10px] font-mono-code">
-											EMAIL
-										</span>
-										<span className="text-primary font-bold group-hover:text-accent text-xs break-all">
-											{profileData.email}
-										</span>
-									</div>
-								</a>
-
-								{/* GitHub */}
-								<a
-									href={profileData.github}
-									target="_blank"
-									rel="noopener noreferrer"
-									className="flex items-center gap-3 p-3 rounded bg-soft border border-soft hover:border-accent/50 transition-all group"
-								>
-									<Code2 className="w-4 h-4 text-accent flex-shrink-0" />
-									<div className="min-w-0">
-										<span className="text-faint block text-[10px] font-mono-code">
-											GITHUB
-										</span>
-										<span className="text-primary font-bold group-hover:text-accent text-xs break-all">
-											github.com/AbuTaha7000D
-										</span>
-									</div>
-								</a>
-
-								{/* LinkedIn */}
-								<a
-									href={profileData.linkedin}
-									target="_blank"
-									rel="noopener noreferrer"
-									className="flex items-center gap-3 p-3 rounded bg-soft border border-soft hover:border-accent/50 transition-all group"
-								>
-									<LinkedinIcon className="w-4 h-4 text-accent flex-shrink-0" />
-									<div className="min-w-0">
-										<span className="text-faint block text-[10px] font-mono-code">
-											LINKEDIN
-										</span>
-										<span className="text-primary font-bold group-hover:text-accent text-xs break-all">
-											linkedin.com/in/abutaha7000d
-										</span>
-									</div>
-								</a>
-
-								{/* Kaggle */}
-								<a
-									href={profileData.kaggle}
-									target="_blank"
-									rel="noopener noreferrer"
-									className="flex items-center gap-3 p-3 rounded bg-soft border border-soft hover:border-accent/50 transition-all group"
-								>
-									<BarChart3 className="w-4 h-4 text-accent flex-shrink-0" />
-									<div className="min-w-0">
-										<span className="text-faint block text-[10px] font-mono-code">
-											KAGGLE
-										</span>
-										<span className="text-primary font-bold group-hover:text-accent text-xs break-all">
-											kaggle.com/abutaha7000d
-										</span>
-									</div>
-								</a>
-
-								{/* Location */}
-								<div className="flex items-center gap-3 p-3 rounded bg-soft border border-soft">
-									<MapPin className="w-4 h-4 text-accent flex-shrink-0" />
-									<div className="min-w-0">
-										<span className="text-faint block text-[10px] font-mono-code">
-											LOCATION
-										</span>
-										<span className="text-primary font-bold text-xs break-all">
-											{profileData.location}
-										</span>
-									</div>
-								</div>
-
-								{/* Phone */}
-								<a
-									href={`tel:${profileData.phone}`}
-									className="flex items-center gap-3 p-3 rounded bg-soft border border-soft hover:border-accent/50 transition-all group"
-								>
-									<Phone className="w-4 h-4 text-accent flex-shrink-0" />
-									<div className="min-w-0">
-										<span className="text-faint block text-[10px] font-mono-code">
-											PHONE
-										</span>
-										<span className="text-primary font-bold text-xs break-all group-hover:text-accent">
-											{profileData.phone}
-										</span>
-									</div>
-								</a>
+						<dl className={`mt-7 border-y ${divider} py-5`}>
+							<div>
+								<dt className={`mb-1 flex items-center gap-2 font-mono-code text-[10px] uppercase tracking-[0.14em] ${muted}`}>
+									<MapPin className={`h-3.5 w-3.5 ${iconAccent}`} aria-hidden="true" /> Location
+								</dt>
+								<dd className={`text-sm font-medium ${secondary}`}>{profileData.location}</dd>
 							</div>
-						</Panel>
+						</dl>
+
+						<div className="mt-6">
+							<p className={`mb-2 font-mono-code text-[10px] uppercase tracking-[0.16em] ${muted}`}>
+								Other channels
+							</p>
+							<ul className="flex flex-wrap gap-x-5 gap-y-1">
+								<li>
+									<a href={profileData.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" className={socialLinkClass}>
+										<LinkedinIcon className={`h-3.5 w-3.5 ${iconAccent}`} aria-hidden="true" /> LinkedIn
+									</a>
+								</li>
+								<li>
+									<a href={profileData.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" className={socialLinkClass}>
+										<Code2 className={`h-3.5 w-3.5 ${iconAccent}`} aria-hidden="true" /> GitHub
+									</a>
+								</li>
+								<li>
+									<a href={profileData.kaggle} target="_blank" rel="noopener noreferrer" aria-label="Kaggle (opens in a new tab)" className={socialLinkClass}>
+										<BarChart3 className={`h-3.5 w-3.5 ${iconAccent}`} aria-hidden="true" /> Kaggle
+									</a>
+								</li>
+							</ul>
+						</div>
 					</div>
 
-					{/* Right Column: Contact Form */}
-					<div className="lg:col-span-7">
-						<div className="rounded-lg border border-line overflow-hidden">
-							<PanelHeader
-								title="CONTACT REQUEST"
-								right={
-									<span className="text-[10px] px-2 py-0.5 rounded bg-[var(--accent-emerald)]/10 text-[var(--accent-emerald)] border border-[var(--accent-emerald)]/20 font-bold">
-										JSON PAYLOAD
-									</span>
-								}
-							/>
-							<form
-								onSubmit={handleSubmit}
-								className="p-6 space-y-4 bg-[var(--bg-terminal)] text-slate-200"
+					<div className={`min-w-0 overflow-hidden rounded-[6px] border ${border} ${surface} lg:col-span-7`}>
+						<div className={`border-b ${border} ${surfaceRaised} px-5 py-4 sm:px-6`}>
+							<p className={`font-mono-code text-[10px] uppercase tracking-[0.16em] ${accent}`}>
+								Contact form
+							</p>
+							<h3
+								id="contact-form-title"
+								className={`mt-1 text-xl font-semibold tracking-[-0.02em] ${heading}`}
+								style={{ fontFamily: 'var(--font-space-grotesk), system-ui, sans-serif' }}
 							>
-								<div>
-									<label
-										className="block text-[#b4c5c5] text-xs mb-1.5 font-semibold"
-										htmlFor="contact-name"
-									>
-										&quot;name&quot; :
-									</label>
-									<input
-										id="contact-name"
-										type="text"
-										required
-										value={formData.name}
-										onChange={(e) =>
-											setFormData({ ...formData, name: e.target.value })
-										}
-										placeholder="Your name"
-										autoComplete="name"
-										className="w-full px-3.5 py-2.5 rounded bg-[#101a1d] border border-[#35494b] text-[#e7f0ef] placeholder:text-[#91a6a7] focus:outline-none focus:border-[var(--accent-cyan)] transition-colors"
-									/>
-								</div>
-
-								<div>
-									<label
-										className="block text-[#b4c5c5] text-xs mb-1.5 font-semibold"
-										htmlFor="contact-email"
-									>
-										&quot;email&quot; :
-									</label>
-									<input
-										id="contact-email"
-										type="email"
-										required
-										value={formData.email}
-										onChange={(e) =>
-											setFormData({ ...formData, email: e.target.value })
-										}
-										placeholder="you@example.com"
-										autoComplete="email"
-										className="w-full px-3.5 py-2.5 rounded bg-[#101a1d] border border-[#35494b] text-[#e7f0ef] placeholder:text-[#91a6a7] focus:outline-none focus:border-[var(--accent-cyan)] transition-colors"
-									/>
-								</div>
-
-								<div>
-									<label
-										className="block text-[#b4c5c5] text-xs mb-1.5 font-semibold"
-										htmlFor="contact-subject"
-									>
-										&quot;subject&quot; :
-									</label>
-									<input
-										id="contact-subject"
-										type="text"
-										value={formData.subject}
-										onChange={(e) =>
-											setFormData({ ...formData, subject: e.target.value })
-										}
-										placeholder="Optional subject"
-										className="w-full px-3.5 py-2.5 rounded bg-[#101a1d] border border-[#35494b] text-[#e7f0ef] placeholder:text-[#91a6a7] focus:outline-none focus:border-[var(--accent-cyan)] transition-colors"
-									/>
-								</div>
-
-								<div>
-									<label
-										className="block text-[#b4c5c5] text-xs mb-1.5 font-semibold"
-										htmlFor="contact-message"
-									>
-										&quot;message&quot; :
-									</label>
-									<textarea
-										id="contact-message"
-										required
-										rows={4}
-										value={formData.message}
-										onChange={(e) =>
-											setFormData({ ...formData, message: e.target.value })
-										}
-										placeholder="Tell me about the role or project..."
-										autoComplete="off"
-										className="w-full px-3.5 py-2.5 rounded bg-[#101a1d] border border-[#35494b] text-[#e7f0ef] placeholder:text-[#91a6a7] focus:outline-none focus:border-[var(--accent-cyan)] transition-colors resize-y"
-									/>
-								</div>
-
-								<div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-									<button
-										type="submit"
-										disabled={status === 'submitting'}
-										className="px-5 py-3 rounded bg-accent text-[var(--bg-primary)] font-semibold flex items-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
-									>
-										<Send className="w-4 h-4" />
-										<span>
-											{status === 'submitting' ? 'SENDING...' : 'SEND MESSAGE'}
-										</span>
-									</button>
-
-									{status === 'success' && (
-										<span
-											className="text-emerald-400 font-bold flex items-center gap-1.5 text-xs"
-											role="status"
-										>
-											<CheckCircle2 className="w-4 h-4" />
-											MESSAGE SENT — THANKS!
-										</span>
-									)}
-									{status === 'error' && (
-										<span className="text-red-400 font-bold text-xs" role="alert">
-											{errorMessage}
-										</span>
-									)}
-								</div>
-							</form>
+								Send a message
+							</h3>
 						</div>
+						<form
+							aria-labelledby="contact-form-title"
+							onSubmit={handleSubmit}
+							className="grid grid-cols-1 gap-x-5 gap-y-4 p-5 sm:grid-cols-2 sm:p-6"
+						>
+							<div>
+								<label className={labelClass} htmlFor="contact-name">Name <span aria-hidden="true">*</span></label>
+								<input
+									id="contact-name"
+									type="text"
+									required
+									value={formData.name}
+									onChange={(e) => updateField('name', e.target.value)}
+									placeholder="Your name"
+									autoComplete="name"
+									className={inputClass}
+								/>
+							</div>
+							<div>
+								<label className={labelClass} htmlFor="contact-email">Email <span aria-hidden="true">*</span></label>
+								<input
+									id="contact-email"
+									type="email"
+									required
+									value={formData.email}
+									onChange={(e) => updateField('email', e.target.value)}
+									placeholder="you@example.com"
+									autoComplete="email"
+									className={inputClass}
+								/>
+							</div>
+							<div className="sm:col-span-2">
+								<label className={labelClass} htmlFor="contact-subject">Subject <span className={muted}>(optional)</span></label>
+								<input
+									id="contact-subject"
+									type="text"
+									value={formData.subject}
+									onChange={(e) => updateField('subject', e.target.value)}
+									placeholder="Optional subject"
+									className={inputClass}
+								/>
+							</div>
+							<div className="sm:col-span-2">
+								<label className={labelClass} htmlFor="contact-message">Message <span aria-hidden="true">*</span></label>
+								<textarea
+									id="contact-message"
+									required
+									rows={4}
+									value={formData.message}
+									onChange={(e) => updateField('message', e.target.value)}
+									placeholder="Tell me about the role or project..."
+									autoComplete="off"
+									className={`${inputClass} min-h-28 resize-y`}
+								/>
+							</div>
+							<div className="sm:col-span-2 flex flex-wrap items-center gap-3 pt-1">
+								<button
+									type="submit"
+									disabled={status === 'submitting'}
+									className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] bg-[#2563eb] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8] disabled:cursor-not-allowed disabled:opacity-60 ${focusRing} focus-visible:ring-offset-2 ${dark ? 'focus-visible:ring-offset-[#10141d]' : 'focus-visible:ring-offset-white'}`}
+								>
+									{status === 'submitting' ? 'Sending…' : 'Send message'}
+									{status === 'submitting' ? null : <Send className="h-4 w-4" aria-hidden="true" />}
+								</button>
+								{status === 'success' && (
+									<p className={`flex items-center gap-1.5 text-sm font-medium ${dark ? 'text-[#6ee7b7]' : 'text-[#166534]'}`} role="status">
+										<CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Message sent. Thank you.
+									</p>
+								)}
+								{status === 'error' && (
+									<p className={`text-sm font-medium ${dark ? 'text-[#fca5a5]' : 'text-[#b91c1c]'}`} role="alert">
+										{errorMessage}
+									</p>
+								)}
+							</div>
+						</form>
 					</div>
 				</div>
 			</div>
