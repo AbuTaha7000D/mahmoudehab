@@ -1,7 +1,6 @@
 import { NavigationItem } from '@/types';
 
-export const sectionRailData: NavigationItem[] = [
-  { label: 'HOME', href: '#system' },
+export const navigationData: NavigationItem[] = [
   { label: 'ABOUT', href: '#about' },
   { label: 'EXPERIENCE', href: '#experience' },
   { label: 'SKILLS', href: '#skills' },
@@ -10,7 +9,3 @@ export const sectionRailData: NavigationItem[] = [
   { label: 'LEADERSHIP', href: '#leadership' },
   { label: 'CONTACT', href: '#contact' },
 ];
-
-export const navigationData: NavigationItem[] = sectionRailData.filter(
-  (item) => item.href !== '#system'
-);

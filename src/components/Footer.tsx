@@ -86,8 +86,8 @@ export function Footer() {
 					aria-label="Back to top"
 					title="Back to top"
 					onClick={returnToTop}
-					className={floatingButtonClass}
-					style={{ right: 'max(1rem, env(safe-area-inset-right))', bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
+					className={`${floatingButtonClass} bottom-[max(1rem,env(safe-area-inset-bottom))] xl:hidden`}
+					style={{ right: 'max(1rem, env(safe-area-inset-right))' }}
 				>
 					<ArrowUp aria-hidden="true" className="h-4 w-4" />
 				</button>

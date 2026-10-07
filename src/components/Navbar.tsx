@@ -5,6 +5,7 @@ import { useTheme } from './ThemeProvider';
 import { navigationData } from '@/data/navigation';
 import { profileData } from '@/data/profile';
 import { ArrowDownToLine, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
+import { useSectionNavigation } from './SectionNavigationProvider';
 
 const sections = navigationData.map((item, index) => ({
 	...item,
@@ -18,7 +19,7 @@ export function Navbar() {
 	const { theme, toggleTheme } = useTheme();
 	const [sectionsOpen, setSectionsOpen] = useState(false);
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-	const [activeHref, setActiveHref] = useState('');
+	const { activeHref, setActiveHref } = useSectionNavigation();
 	const dropdownRef = useRef<HTMLDivElement>(null);
 	const triggerRef = useRef<HTMLButtonElement>(null);
 	const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -49,57 +50,6 @@ export function Navbar() {
 			document.removeEventListener('keydown', handleKeyDown);
 		};
 	}, [sectionsOpen, mobileMenuOpen]);
-
-	useEffect(() => {
-		const sectionElements = sections
-			.map((section) => ({ href: section.href, element: document.getElementById(section.href.slice(1)) }))
-			.filter((section): section is { href: string; element: HTMLElement } => section.element !== null);
-
-		const syncFromHash = () => {
-			const section = sections.find((item) => item.href === window.location.hash);
-			if (section) setActiveHref(section.href);
-			else if (!window.location.hash || window.location.hash === '#system') setActiveHref('');
-		};
-		syncFromHash();
-		window.addEventListener('hashchange', syncFromHash);
-
-		if (!sectionElements.length || typeof IntersectionObserver === 'undefined') {
-			return () => window.removeEventListener('hashchange', syncFromHash);
-		}
-
-		const updateActiveSection = () => {
-			const activationY = window.innerHeight * 0.34;
-			const active = sectionElements.find(({ element }) => {
-				const rect = element.getBoundingClientRect();
-				return rect.top <= activationY && rect.bottom > activationY;
-			});
-			if (active) setActiveHref(active.href);
-			else if (activationY < sectionElements[0].element.getBoundingClientRect().top) setActiveHref('');
-			else if (activationY > sectionElements[sectionElements.length - 1].element.getBoundingClientRect().bottom) {
-				setActiveHref(sectionElements[sectionElements.length - 1].href);
-			}
-		};
-		let observer: IntersectionObserver | undefined;
-		const observeAtViewportHeight = () => {
-			observer?.disconnect();
-			const activationY = Math.round(window.innerHeight * 0.34);
-			const bandBottom = Math.round(window.innerHeight * 0.65);
-			const nextObserver = new IntersectionObserver(updateActiveSection, {
-				rootMargin: `-${activationY}px 0px -${bandBottom}px 0px`,
-				threshold: 0,
-			});
-			observer = nextObserver;
-			sectionElements.forEach(({ element }) => nextObserver.observe(element));
-		};
-
-		observeAtViewportHeight();
-		window.addEventListener('resize', observeAtViewportHeight);
-		return () => {
-			observer?.disconnect();
-			window.removeEventListener('resize', observeAtViewportHeight);
-			window.removeEventListener('hashchange', syncFromHash);
-		};
-	}, []);
 
 	const dark = theme === 'dark';
 	const headerSurface = dark ? 'bg-[#0b0e14]/95' : 'bg-[var(--bg-primary)]/95';

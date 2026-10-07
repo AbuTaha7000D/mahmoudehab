@@ -10,10 +10,11 @@ import { LeadershipSection } from '@/components/LeadershipSection';
 import { EducationSection } from '@/components/EducationSection';
 import { ContactApiRequest } from '@/components/ContactApiRequest';
 import { Footer } from '@/components/Footer';
+import { SectionNavigationProvider } from '@/components/SectionNavigationProvider';
 
 export default function Home() {
 	return (
-		<>
+		<SectionNavigationProvider>
 			<Navbar />
 			<SectionProgressRail />
 
@@ -29,6 +30,6 @@ export default function Home() {
 			</main>
 
 			<Footer />
-		</>
+		</SectionNavigationProvider>
 	);
 }
