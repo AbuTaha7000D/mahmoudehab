@@ -1,7 +1,25 @@
-# Mahmoud Ehab
+# Mahmoud Ehab | Portfolio
 
-Personal portfolio for me
+A personal portfolio website showcasing my experience, projects, and certifications as an IT Support Engineer and Computer Engineer.
 
-Live portfolio: <https://abutaha7000d.github.io/mahmoudehab>
+## Live Site
 
-Built with Next.js, React, TypeScript, and Tailwind CSS.
+<https://abutaha7000d.github.io/mahmoudehab/>
+
+## Run Locally
+
+No build tools required. Open `index.html` in a browser, or use a local server:
+
+```bash
+# Python
+python3 -m http.server 8000
+
+# Node.js (npx)
+npx serve .
+```
+
+Then visit `http://localhost:8000`.
+
+## License
+
+[MIT](LICENSE)

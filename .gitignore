@@ -1,27 +1,45 @@
-# dependencies
-/node_modules/
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
+# OS artifacts
 .DS_Store
-*.pem
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
 
-# debug
+# Editor artifacts
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swp
+*~
+
+# Node (if any tooling is added in future)
+node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+package-lock.json
+yarn.lock
 
-# env files
-.env*
-!.env.example
+# Environment / Secrets
+.env
+.env.*
+*.local
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# Logs
+*.log
+
+# Build output (not applicable currently, but safe to include)
+dist/
+build/
+
+# Temporary files
+*.tmp
+*.bak
+*.orig
