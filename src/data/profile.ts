@@ -1,5 +1,5 @@
 export const profileData = {
-	name: "Mahmoud Ehab Hussein Elsayed",
+	name: "Mahmoud Ehab",
 	firstName: "Mahmoud",
 	role: "DATA ANALYST & DATA ENGINEER",
 	location: "Port Said, Egypt",
