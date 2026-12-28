@@ -1,6 +1,6 @@
 # Mahmoud Ehab | Portfolio
 
-A personal portfolio website showcasing my experience, projects, and certifications as an IT Support Engineer and Computer Engineer.
+A personal portfolio website showcasing my experience in planning, coordination, follow-up, and procurement, alongside projects and certifications.
 
 ## Live Site
 
